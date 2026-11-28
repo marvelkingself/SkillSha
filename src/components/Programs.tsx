@@ -347,15 +347,6 @@ const getProgramColors = (id: string) => {
 
 export default function Programs({ className = "mt-24" }: { className?: string }) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
-
-  const toggleCard = (id: string) => {
-    if (expandedCardId === id) {
-      setExpandedCardId(null);
-    } else {
-      setExpandedCardId(id);
-    }
-  };
 
   const categories = [
     { id: 'all', name: 'All Programs', desc: 'Browse all professional courses.' },
@@ -573,21 +564,21 @@ export default function Programs({ className = "mt-24" }: { className?: string }
                 })}
               </div>
 
-              {/* Mobile Accordion */}
-              <div className="flex flex-col gap-2.5 md:hidden px-0">
+              {/* Mobile Course Cards - 1-Click Instant Direct Open with Preload */}
+              <div className="flex flex-col gap-3 md:hidden px-0">
                 {categoryPrograms.map((program) => {
                   const isFlagship = program.id === 'digital-marketing-with-gen-ai';
+                  const slug = getCourseSlugById(program.id);
                   return (
-                    <div 
-                      key={program.id} 
-                      className={`relative overflow-hidden transition-all duration-300 course-card cursor-pointer rounded-[20px] p-4 shadow-md ${
+                    <Link
+                      key={program.id}
+                      href={`/course/${slug}`}
+                      prefetch={true}
+                      className={`group relative overflow-hidden transition-all duration-200 course-card cursor-pointer rounded-[22px] p-4 shadow-md active:scale-[0.98] active:opacity-95 touch-manipulation block text-left ${
                         isFlagship 
                           ? 'bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border-2 border-amber-500/50 dark:border-amber-500/35 shadow-[0_4px_20px_rgba(245,158,11,0.08)]'
-                          : 'bg-zinc-50/80 dark:bg-[#161616] border border-zinc-200 dark:border-white/5'
-                      } ${
-                        expandedCardId === program.id ? 'course-card-expanded' : ''
-                      }`} 
-                      onClick={() => toggleCard(program.id)}
+                          : 'bg-zinc-50/80 dark:bg-[#161616] border border-zinc-200 dark:border-white/5 hover:border-brand-orange/40'
+                      }`}
                     >
                       {isFlagship && (
                         <div className="absolute top-0 right-0 z-20">
@@ -596,73 +587,79 @@ export default function Programs({ className = "mt-24" }: { className?: string }
                           </span>
                         </div>
                       )}
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-[14px] bg-gradient-to-br from-white to-zinc-50 dark:from-zinc-800 dark:to-[#1a1a1a] border border-zinc-200/80 dark:border-white/10 flex items-center justify-center flex-shrink-0 shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.2)]">
+
+                      {/* Header: Icon + Title + Subtitle */}
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className="w-12 h-12 rounded-[14px] bg-gradient-to-br from-white to-zinc-50 dark:from-zinc-800 dark:to-[#1a1a1a] border border-zinc-200/80 dark:border-white/10 flex items-center justify-center flex-shrink-0 shadow-sm">
                           {typeof program.mobileIcon === 'string' ? (
                             <span className="material-symbols-outlined text-[20px] text-zinc-500 dark:text-zinc-400">{program.mobileIcon}</span>
                           ) : (
                             program.mobileIcon
                           )}
                         </div>
-                        <div className="flex-grow min-w-0 text-left">
-                          <h3 className="text-[17px] font-semibold text-zinc-900 dark:text-white mb-0.5 truncate">{program.title}</h3>
-                          <p className="text-[13px] text-zinc-500 dark:text-zinc-400 font-medium truncate">{program.subtitle}</p>
-                        </div>
-                        <div className={`w-5 h-5 flex items-center justify-center text-zinc-400 transition-transform duration-300 transform ${expandedCardId === program.id ? 'rotate-180' : ''}`}>
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        <div className="flex-grow min-w-0">
+                          <h3 className="text-[16px] font-bold text-zinc-900 dark:text-white mb-0.5 leading-snug group-hover:text-brand-orange transition-colors truncate">
+                            {program.title}
+                          </h3>
+                          <p className="text-[12.5px] text-zinc-500 dark:text-zinc-400 font-medium truncate">
+                            {program.subtitle}
+                          </p>
                         </div>
                       </div>
-                      
-                      <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${expandedCardId === program.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-                        <div className="overflow-hidden">
-                          <div className="pt-4">
-                            <p className="text-[13px] text-zinc-600 dark:text-[#9CA3AF] leading-relaxed mb-4 text-left">{program.description}</p>
-                            
-                            <div className="flex items-center justify-between border border-zinc-200/80 dark:border-white/10 rounded-[12px] p-2.5 mb-4 bg-white dark:bg-white/[0.02]">
-                              <div className="flex items-center gap-2.5 w-1/2 pr-2 border-r border-zinc-200 dark:border-white/10">
-                                <div className="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                                  <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                </div>
-                                <div className="text-left">
-                                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium leading-none mb-1">Duration</p>
-                                  <p className="text-[12px] font-bold text-zinc-900 dark:text-white leading-none">{program.duration}</p>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2.5 w-1/2 pl-2">
-                                <div className="w-8 h-8 rounded-full bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-                                  <svg className="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
-                                </div>
-                                <div className="text-left">
-                                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium leading-none mb-1">Avg. Salary</p>
-                                  <p className="text-[12px] font-bold text-zinc-900 dark:text-white leading-none">{program.salary}</p>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="w-full h-[1px] bg-zinc-200/60 dark:bg-white/5 mb-3"></div>
-                            <p className="text-[10px] text-zinc-400 dark:text-[#6b7280] uppercase tracking-[0.15em] mb-2.5 font-semibold text-left">Includes</p>
-                            
-                            <div className="relative w-full overflow-hidden flex" style={{ maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)' }}>
-                              <div className="flex gap-2 w-max pb-1 overflow-x-auto no-scrollbar">
-                                {program.includes.map((inc, i) => (
-                                  <span key={i} className="flex items-center gap-1.5 text-[11px] whitespace-nowrap px-2.5 py-1.5 bg-zinc-100/80 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 rounded-[8px] border border-zinc-200/80 dark:border-white/5 shadow-sm font-medium">
-                                    {inc.domain ? (
-                                      <img loading="lazy" src={`https://www.google.com/s2/favicons?domain=${inc.domain}&sz=128`} alt="icon" className="w-3.5 h-3.5 object-contain flex-shrink-0" />
-                                    ) : (
-                                      inc.icon || <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-brand-orange shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
-                                    )}
-                                    {inc.name}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            <Link href={`/course/${getCourseSlugById(program.id)}`} className="mt-5 w-full block text-center py-3 rounded-xl bg-gradient-to-r from-brand-orange to-brand-red text-white text-[13px] font-bold tracking-wide shadow-md shadow-brand-orange/20 hover:scale-[1.02] active:scale-95 transition-all">
-                              Explore Curriculum
-                            </Link>
+
+                      {/* Quick Meta Row: Duration + Avg Salary */}
+                      <div className="flex items-center justify-between border border-zinc-200/80 dark:border-white/10 rounded-[12px] p-2.5 mb-3 bg-white dark:bg-white/[0.02]">
+                        <div className="flex items-center gap-2 w-1/2 pr-2 border-r border-zinc-200 dark:border-white/10">
+                          <div className="w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg className="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                          </div>
+                          <div>
+                            <p className="text-[9.5px] text-zinc-500 dark:text-zinc-400 font-medium leading-none mb-0.5">Duration</p>
+                            <p className="text-[11.5px] font-bold text-zinc-900 dark:text-white leading-none">{program.duration}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 w-1/2 pl-2">
+                          <div className="w-7 h-7 rounded-full bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg className="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                          </div>
+                          <div>
+                            <p className="text-[9.5px] text-zinc-500 dark:text-zinc-400 font-medium leading-none mb-0.5">Avg. Salary</p>
+                            <p className="text-[11.5px] font-bold text-zinc-900 dark:text-white leading-none">{program.salary}</p>
                           </div>
                         </div>
                       </div>
-                    </div>
+
+                      {/* Tool Badges */}
+                      {program.includes && program.includes.length > 0 && (
+                        <div className="relative w-full overflow-hidden flex mb-3" style={{ maskImage: 'linear-gradient(to right, black 85%, transparent)', WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent)' }}>
+                          <div className="flex gap-1.5 w-max pb-0.5 overflow-x-auto no-scrollbar">
+                            {program.includes.slice(0, 4).map((inc, i) => (
+                              <span key={i} className="flex items-center gap-1.5 text-[10.5px] whitespace-nowrap px-2 py-1 bg-zinc-100/80 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 rounded-[7px] border border-zinc-200/60 dark:border-white/5 font-medium">
+                                {inc.domain ? (
+                                  <img loading="lazy" src={`https://www.google.com/s2/favicons?domain=${inc.domain}&sz=64`} alt="" className="w-3 h-3 object-contain flex-shrink-0" />
+                                ) : (
+                                  inc.icon || <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-brand-orange shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                                )}
+                                {inc.name}
+                              </span>
+                            ))}
+                            {program.includes.length > 4 && (
+                              <span className="text-[10px] text-zinc-400 self-center font-semibold px-1">+{program.includes.length - 4} more</span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Direct 1-Click Action CTA */}
+                      <div className="w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-red text-white text-[12.5px] font-bold tracking-wide shadow-sm shadow-brand-orange/20 group-hover:shadow-md transition-all">
+                        <span className="flex items-center gap-1.5">
+                          <span>Explore Curriculum & Fees</span>
+                        </span>
+                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                          <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                      </div>
+                    </Link>
                   );
                 })}
               </div>
