@@ -3,7 +3,7 @@ export type SkillshaTool = {
   title: string;
   short: string;
   description: string;
-  category: "University Calculators" | "Developer Tools" | "Student Tools" | "Practice & Learning";
+  category: "University Calculators" | "Developer Tools" | "Student Tools" | "Practice & Learning" | "Career Tools";
   icon: string; // material symbol name
   accent: string; // tailwind text color class
 };
@@ -173,6 +173,96 @@ export const SKILLSHA_TOOLS: SkillshaTool[] = [
     icon: "quiz",
     accent: "text-orange-600",
   },
+  {
+    slug: "aktu-cgpa-calculator",
+    title: "AKTU CGPA Calculator: SGPA, CGPA and Percentage",
+    short: "AKTU CGPA Calculator",
+    description: "AKTU SGPA, CGPA and CGPA-to-percentage in one place with O to F grade points and full working.",
+    category: "University Calculators",
+    icon: "engineering",
+    accent: "text-blue-700",
+  },
+  {
+    slug: "sastra-cgpa-calculator",
+    title: "SASTRA CGPA Calculator With SASTRA Grade Points",
+    short: "SASTRA CGPA Calculator",
+    description: "Semester-wise SGPA and overall CGPA for SASTRA Deemed University using S, A+, A, B, C, D grades.",
+    category: "University Calculators",
+    icon: "auto_stories",
+    accent: "text-red-700",
+  },
+  {
+    slug: "sathyabama-cgpa-calculator",
+    title: "Sathyabama CGPA Calculator With Sathyabama Grade Points",
+    short: "Sathyabama CGPA Calculator",
+    description: "Calculate Sathyabama GPA and CGPA with R2019 grades A++, A+, B++, B+, C and RA handling.",
+    category: "University Calculators",
+    icon: "science",
+    accent: "text-indigo-700",
+  },
+  {
+    slug: "ipu-cgpa-calculator",
+    title: "IPU CGPA Calculator: GGSIPU SGPA and CGPA",
+    short: "IPU (GGSIPU) CGPA Calculator",
+    description: "GGSIPU SGPA and CGPA with Ordinance 11 grade points, credits breakdown and percentage equivalent.",
+    category: "University Calculators",
+    icon: "account_balance",
+    accent: "text-emerald-700",
+  },
+  {
+    slug: "kl-university-cgpa-calculator",
+    title: "KL University CGPA Calculator With KL University Grade Points",
+    short: "KL University CGPA Calculator",
+    description: "KLEF semester SGPA and cumulative CGPA using O, A+, A, B+, B, C, P grade points.",
+    category: "University Calculators",
+    icon: "school",
+    accent: "text-amber-700",
+  },
+  {
+    slug: "gtu-cgpa-to-percentage-calculator",
+    title: "GTU CGPA to Percentage Calculator",
+    short: "GTU CGPA to Percentage",
+    description: "Convert Gujarat Technological University CGPA/CPI to percentage with GTU's (CGPA − 0.5) × 10 rule.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-teal-700",
+  },
+  {
+    slug: "marks-percentage-calculator",
+    title: "Marks Percentage Calculator: Find Your Exam Percentage Fast",
+    short: "Marks Percentage Calculator",
+    description: "Turn marks into a percentage for one exam or many subjects, with per-subject and overall results.",
+    category: "Student Tools",
+    icon: "donut_large",
+    accent: "text-pink-600",
+  },
+  {
+    slug: "ktu-passing-marks-calculator",
+    title: "KTU Passing Marks Calculator",
+    short: "KTU Passing Marks Calculator",
+    description: "Find the minimum KTU end-semester marks you need from your internal (CIE) marks, with pass/fail check.",
+    category: "Student Tools",
+    icon: "verified",
+    accent: "text-sky-700",
+  },
+  {
+    slug: "lpu-attendance-calculator",
+    title: "LPU Attendance Calculator: Stay Above 75%",
+    short: "LPU Attendance Calculator",
+    description: "LPU attendance dashboard: current %, classes you can miss and classes needed to reach your target.",
+    category: "Student Tools",
+    icon: "event_note",
+    accent: "text-orange-700",
+  },
+  {
+    slug: "fake-offer-letter-checker",
+    title: "Fake Offer Letter Checker: Check Before You Pay or Share",
+    short: "Fake Offer Letter Checker",
+    description: "Paste an offer letter to spot payment demands, free-email recruiters and other job-scam red flags – privately in your browser.",
+    category: "Career Tools",
+    icon: "gpp_maybe",
+    accent: "text-red-600",
+  },
 ];
 
 /** Directory sub-groups shown on /tool. */
@@ -190,11 +280,21 @@ export const TOOL_SUBGROUPS: Record<string, string> = {
   "vtu-cgpa-to-percentage-calculator": "CGPA to Percentage",
   "kl-university-attendance-calculator": "Attendance Calculators",
   "jntua-attendance-calculator": "Attendance Calculators",
-  "anna-university-passing-marks-calculator": "Passing Marks Calculators",
+  "anna-university-passing-marks-calculator": "Marks & Passing Calculators",
   "internal-marks-calculator": "Internal Marks Calculators",
   "percentile-calculator": "Percentile Calculators",
   "adca-practice-test": "Practice Tests",
   "sql-online-compiler": "Developer Tools",
+  "aktu-cgpa-calculator": "CGPA Calculators",
+  "sastra-cgpa-calculator": "CGPA Calculators",
+  "sathyabama-cgpa-calculator": "CGPA Calculators",
+  "ipu-cgpa-calculator": "CGPA Calculators",
+  "kl-university-cgpa-calculator": "CGPA Calculators",
+  "gtu-cgpa-to-percentage-calculator": "CGPA to Percentage",
+  "marks-percentage-calculator": "Marks & Passing Calculators",
+  "ktu-passing-marks-calculator": "Marks & Passing Calculators",
+  "lpu-attendance-calculator": "Attendance Calculators",
+  "fake-offer-letter-checker": "Career & Verification Tools",
 };
 
 export const toolUrl = (slug: string) => `${TOOL_BASE}/${slug}`;

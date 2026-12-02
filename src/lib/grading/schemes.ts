@@ -7,7 +7,7 @@ export type GradeScheme = {
   grades: Grade[];
 };
 
-export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit" | "kalasalingam";
+export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit" | "kalasalingam" | "aktu" | "sastra" | "sathyabama" | "ipu" | "klu";
 
 export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
   ktu: [
@@ -146,6 +146,108 @@ export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
         { grade: "D", points: 6, label: "Average" },
         { grade: "E", points: 5, label: "Pass" },
         { grade: "F", points: 0, label: "Fail", fail: true },
+      ],
+    },
+  ],
+  aktu: [
+    {
+      id: "aktu-10",
+      name: "AKTU – 10-point (O to F)",
+      description: "Dr. A.P.J. Abdul Kalam Technical University 10-point grading used for B.Tech and other programmes.",
+      grades: [
+        { grade: "O", points: 10, range: "90 – 100", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "80 – 89", label: "Excellent" },
+        { grade: "A", points: 8, range: "70 – 79", label: "Very Good" },
+        { grade: "B+", points: 7, range: "60 – 69", label: "Good" },
+        { grade: "B", points: 6, range: "50 – 59", label: "Above Average" },
+        { grade: "C", points: 5, range: "45 – 49", label: "Average" },
+        { grade: "P", points: 4, range: "40 – 44", label: "Pass" },
+        { grade: "F", points: 0, range: "< 40", label: "Fail (carry over)", fail: true },
+      ],
+    },
+  ],
+  sastra: [
+    {
+      id: "sastra-0",
+      name: "SASTRA – fail grades = 0 points",
+      description: "SASTRA Deemed University 10-point scale; F/E counted as 0.",
+      grades: [
+        { grade: "S", points: 10, label: "Exemplary" },
+        { grade: "A+", points: 9, label: "Outstanding" },
+        { grade: "A", points: 8, label: "Excellent" },
+        { grade: "B", points: 7, label: "Very Good" },
+        { grade: "C", points: 6, label: "Good" },
+        { grade: "D", points: 5, label: "Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+        { grade: "E", points: 0, label: "Exposure / absent for end exam", fail: true },
+      ],
+    },
+    {
+      id: "sastra-2",
+      name: "SASTRA – fail grades = 2 points",
+      description: "Same scale with F/E weighted at 2 points, as stated in some SASTRA regulation documents.",
+      grades: [
+        { grade: "S", points: 10, label: "Exemplary" },
+        { grade: "A+", points: 9, label: "Outstanding" },
+        { grade: "A", points: 8, label: "Excellent" },
+        { grade: "B", points: 7, label: "Very Good" },
+        { grade: "C", points: 6, label: "Good" },
+        { grade: "D", points: 5, label: "Pass" },
+        { grade: "F", points: 2, label: "Fail", fail: true },
+        { grade: "E", points: 2, label: "Exposure / absent for end exam", fail: true },
+      ],
+    },
+  ],
+  sathyabama: [
+    {
+      id: "sist-r2019",
+      name: "Sathyabama – Regulations 2019",
+      description: "Sathyabama Institute of Science and Technology 10-point scale (R2019).",
+      grades: [
+        { grade: "A++", points: 10, range: "90 – 100", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "80 – 89", label: "Excellent" },
+        { grade: "B++", points: 8, range: "70 – 79", label: "Very Good" },
+        { grade: "B+", points: 7, range: "60 – 69", label: "Good" },
+        { grade: "C", points: 6, range: "50 – 59", label: "Average / Pass" },
+        { grade: "RA", points: 0, range: "< 50", label: "Reappear", fail: true },
+        { grade: "AAA", points: 0, label: "Absent", fail: true },
+        { grade: "W", points: 0, label: "Withdrawal", fail: true },
+      ],
+    },
+  ],
+  ipu: [
+    {
+      id: "ipu-ord11",
+      name: "GGSIPU – 10-point (Ordinance 11)",
+      description: "Guru Gobind Singh Indraprastha University grading for semester-system programmes.",
+      grades: [
+        { grade: "O", points: 10, range: "90 – 100", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "75 – 89", label: "Excellent" },
+        { grade: "A", points: 8, range: "65 – 74", label: "Very Good" },
+        { grade: "B+", points: 7, range: "55 – 64", label: "Good" },
+        { grade: "B", points: 6, range: "50 – 54", label: "Above Average" },
+        { grade: "C", points: 5, range: "45 – 49", label: "Average" },
+        { grade: "P", points: 4, range: "40 – 44", label: "Pass" },
+        { grade: "F", points: 0, range: "< 40", label: "Fail", fail: true },
+      ],
+    },
+  ],
+  klu: [
+    {
+      id: "klef-10",
+      name: "KL University (KLEF) – 10-point",
+      description: "Koneru Lakshmaiah Education Foundation letter grades; some courses use relative grading.",
+      grades: [
+        { grade: "O", points: 10, range: "90 – 100", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "80 – 89", label: "Excellent" },
+        { grade: "A", points: 8, range: "70 – 79", label: "Very Good" },
+        { grade: "B+", points: 7, range: "60 – 69", label: "Good" },
+        { grade: "B", points: 6, range: "50 – 59", label: "Above Average" },
+        { grade: "C", points: 5, range: "46 – 49", label: "Average" },
+        { grade: "P", points: 4, range: "40 – 45", label: "Pass" },
+        { grade: "F", points: 0, range: "< 40", label: "Fail", fail: true },
+        { grade: "AB", points: 0, label: "Absent", fail: true },
+        { grade: "DT", points: 0, label: "Detained", fail: true },
       ],
     },
   ],

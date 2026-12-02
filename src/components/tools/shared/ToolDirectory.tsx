@@ -5,8 +5,11 @@ import { useMemo, useState } from "react";
 
 export type DirTool = { slug: string; title: string; short: string; description: string; icon: string; accent: string; group: string; section: string; url: string };
 
-const SECTIONS: { name: string; groups: string[] }[] = [
-  { name: "Academic Calculators", groups: ["SGPA Calculators", "CGPA Calculators", "CGPA to Percentage", "Attendance Calculators", "Passing Marks Calculators", "Internal Marks Calculators", "Percentile Calculators"] },
+export const SECTIONS: { name: string; groups: string[] }[] = [
+  { name: "Academic Calculators", groups: ["SGPA Calculators", "CGPA Calculators", "CGPA to Percentage", "Internal Marks Calculators", "Percentile Calculators"] },
+  { name: "Marks & Passing Calculators", groups: ["Marks & Passing Calculators"] },
+  { name: "Attendance Calculators", groups: ["Attendance Calculators"] },
+  { name: "Career & Verification Tools", groups: ["Career & Verification Tools"] },
   { name: "Practice & Learning", groups: ["Practice Tests"] },
   { name: "Developer Tools", groups: ["Developer Tools"] },
 ];

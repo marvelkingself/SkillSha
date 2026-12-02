@@ -103,3 +103,43 @@ export function annaPass(opts: { internal: number; internalMax: number; external
   const binding: "external" | "total" = forTotal > extMin ? "total" : "external";
   return { total, extMin, totalMin, forTotal, required, requiredMarks, binding, possible: requiredMarks <= externalMax };
 }
+
+/* ---------------- Marks percentage ---------------- */
+
+export function marksPercent(rows: { obtained: number; max: number }[]) {
+  const valid = rows.filter((r) => r.max > 0);
+  const obtained = valid.reduce((s, r) => s + r.obtained, 0);
+  const max = valid.reduce((s, r) => s + r.max, 0);
+  const each = valid.map((r) => (r.obtained / r.max) * 100);
+  return {
+    obtained,
+    max,
+    overall: max > 0 ? (obtained / max) * 100 : NaN,
+    average: each.length ? each.reduce((s, p) => s + p, 0) / each.length : NaN,
+    each,
+  };
+}
+
+/* ---------------- Generic internal + external pass rule (KTU etc.) ---------------- */
+
+export function passRequired(o: { internal: number; internalMax: number; externalMax: number; minInternalPct: number; minExternalPct: number; minTotalPct: number; expectedExternal?: number }) {
+  const total = o.internalMax + o.externalMax;
+  const internalMin = (o.minInternalPct / 100) * o.internalMax;
+  const internalOk = o.internal + 1e-9 >= internalMin;
+  const extMin = (o.minExternalPct / 100) * o.externalMax;
+  const totalMin = (o.minTotalPct / 100) * total;
+  const forTotal = totalMin - o.internal;
+  const required = Math.max(extMin, forTotal, 0);
+  const requiredMarks = Math.ceil(required - 1e-9);
+  const possible = internalOk && requiredMarks <= o.externalMax;
+  let verdict: "pass" | "fail" | null = null;
+  const reasons: string[] = [];
+  if (o.expectedExternal !== undefined) {
+    const e = o.expectedExternal;
+    if (!internalOk) reasons.push(`Internal ${o.internal} is below the internal minimum ${internalMin.toFixed(2)}.`);
+    if (e + 1e-9 < extMin) reasons.push(`External ${e} is below the external minimum ${extMin.toFixed(2)}.`);
+    if (o.internal + e + 1e-9 < totalMin) reasons.push(`Total ${o.internal + e} is below the aggregate minimum ${totalMin.toFixed(2)}.`);
+    verdict = reasons.length ? "fail" : "pass";
+  }
+  return { total, internalMin, internalOk, extMin, totalMin, forTotal, required, requiredMarks, possible, binding: forTotal > extMin ? "total" as const : "external" as const, verdict, reasons };
+}

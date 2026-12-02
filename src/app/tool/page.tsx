@@ -18,7 +18,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["https://skillsha.com/files/logo-icon.png"] },
 };
 
-const sectionOf = (group: string) => (group === "Practice Tests" ? "Practice & Learning" : group === "Developer Tools" ? "Developer Tools" : "Academic Calculators");
+const SECTION_OF: Record<string, string> = {
+  "Marks & Passing Calculators": "Marks & Passing Calculators",
+  "Attendance Calculators": "Attendance Calculators",
+  "Career & Verification Tools": "Career & Verification Tools",
+  "Practice Tests": "Practice & Learning",
+  "Developer Tools": "Developer Tools",
+};
+const sectionOf = (group: string) => SECTION_OF[group] ?? "Academic Calculators";
 const dirTools: DirTool[] = SKILLSHA_TOOLS.map((t) => {
   const group = TOOL_SUBGROUPS[t.slug] ?? "Developer Tools";
   return { slug: t.slug, title: t.title, short: t.short, description: t.description, icon: t.icon, accent: t.accent, group, section: sectionOf(group), url: toolUrl(t.slug) };
