@@ -7,7 +7,7 @@ import ToolDirectory, { type DirTool } from "@/components/tools/shared/ToolDirec
 
 const TITLE = "Free Student & Developer Tools – CGPA Calculators, SQL Compiler | Skillsha";
 const DESC =
-  "Free Skillsha tools: SGPA/CGPA calculators (KTU, VIT, Manipal, Kalasalingam…), CGPA to percentage converters (SPPU, VTU, KTU, DBATU), attendance, passing and internal marks calculators, a percentile calculator, an ADCA practice test and an SQL compiler.";
+  "Free Skillsha tools: CGPA and SGPA calculators (BITS, JIIT, LPU, Anna University, VIT…), CGPA to percentage converters (DU, Mumbai, SPPU, VTU), attendance and internal marks calculators, NIMCET, CUET PG MCA and GATE DA mock tests, DCA and Tally quizzes, number to words, salary hike and a root locus plotter.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,16 +18,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["https://skillsha.com/files/logo-icon.png"] },
 };
 
-const SECTION_OF: Record<string, string> = {
-  "Marks & Passing Calculators": "Marks & Passing Calculators",
-  "Attendance Calculators": "Attendance Calculators",
-  "Career & Verification Tools": "Career & Verification Tools",
-  "Practice Tests": "Practice & Learning",
-  "Developer Tools": "Developer Tools",
-};
-const sectionOf = (group: string) => SECTION_OF[group] ?? "Academic Calculators";
+const sectionOf = (group: string) => group;
 const dirTools: DirTool[] = SKILLSHA_TOOLS.map((t) => {
-  const group = TOOL_SUBGROUPS[t.slug] ?? "Developer Tools";
+  const group = TOOL_SUBGROUPS[t.slug] ?? "Engineering and Technical Tools";
   return { slug: t.slug, title: t.title, short: t.short, description: t.description, icon: t.icon, accent: t.accent, group, section: sectionOf(group), url: toolUrl(t.slug) };
 });
 

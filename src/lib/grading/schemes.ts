@@ -7,7 +7,7 @@ export type GradeScheme = {
   grades: Grade[];
 };
 
-export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit" | "kalasalingam" | "aktu" | "sastra" | "sathyabama" | "ipu" | "klu";
+export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit" | "kalasalingam" | "aktu" | "sastra" | "sathyabama" | "ipu" | "klu" | "jiit" | "bits" | "nmims" | "cu" | "lpu" | "anna-r2021";
 
 export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
   ktu: [
@@ -248,6 +248,130 @@ export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
         { grade: "F", points: 0, range: "< 40", label: "Fail", fail: true },
         { grade: "AB", points: 0, label: "Absent", fail: true },
         { grade: "DT", points: 0, label: "Detained", fail: true },
+      ],
+    },
+  ],
+  jiit: [
+    {
+      id: "jiit-10",
+      name: "JIIT – 10-point (A+ to F)",
+      description: "Jaypee Institute of Information Technology letter grades (relative grading decides the letter; points are fixed).",
+      grades: [
+        { grade: "A+", points: 10, label: "Outstanding" },
+        { grade: "A", points: 9, label: "Excellent" },
+        { grade: "B+", points: 8, label: "Very Good" },
+        { grade: "B", points: 7, label: "Good" },
+        { grade: "C+", points: 6, label: "Average" },
+        { grade: "C", points: 5, label: "Below Average" },
+        { grade: "D", points: 4, label: "Marginal / Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+      ],
+    },
+  ],
+  bits: [
+    {
+      id: "bits-10",
+      name: "BITS Pilani – all campuses (Pilani, Goa, Hyderabad)",
+      description: "BITS academic regulations: letter grades A to E carry points; E (2) counts in CGPA. NC, I, W and audit grades are not graded and are excluded.",
+      grades: [
+        { grade: "A", points: 10, label: "Excellent" },
+        { grade: "A-", points: 9, label: "Very Good" },
+        { grade: "B", points: 8, label: "Good" },
+        { grade: "B-", points: 7, label: "Above Average" },
+        { grade: "C", points: 6, label: "Average" },
+        { grade: "C-", points: 5, label: "Below Average" },
+        { grade: "D", points: 4, label: "Poor" },
+        { grade: "E", points: 2, label: "Exposure (counts in CGPA)", fail: true },
+      ],
+    },
+  ],
+  nmims: [
+    {
+      id: "nmims-10",
+      name: "NMIMS – 10-point (engineering / technology schools)",
+      description: "Used by MPSTME and other NMIMS technology programmes. Confirm against your school's academic rules.",
+      grades: [
+        { grade: "O", points: 10, label: "Outstanding" },
+        { grade: "A+", points: 9, label: "Excellent" },
+        { grade: "A", points: 8, label: "Very Good" },
+        { grade: "B+", points: 7, label: "Good" },
+        { grade: "B", points: 6, label: "Above Average" },
+        { grade: "C", points: 5, label: "Average" },
+        { grade: "P", points: 4, label: "Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+      ],
+    },
+    {
+      id: "nmims-4",
+      name: "NMIMS – 4-point (management / commerce schools)",
+      description: "4-point letter scale used in several NMIMS management and commerce programmes. Confirm against your school's academic rules.",
+      grades: [
+        { grade: "A+", points: 4, label: "Outstanding" },
+        { grade: "A", points: 3.75, label: "Excellent" },
+        { grade: "A-", points: 3.5, label: "Very Good" },
+        { grade: "B+", points: 3.25, label: "Good" },
+        { grade: "B", points: 3, label: "Above Average" },
+        { grade: "B-", points: 2.75, label: "Average" },
+        { grade: "C+", points: 2.5, label: "Satisfactory" },
+        { grade: "C", points: 2.25, label: "Pass" },
+        { grade: "C-", points: 2, label: "Marginal pass" },
+        { grade: "D", points: 1.5, label: "Low pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+      ],
+    },
+  ],
+  cu: [
+    {
+      id: "cu-10",
+      name: "Chandigarh University – 10-point (O to F)",
+      description: "Chandigarh University letter grades for UG/PG programmes under its CBCS academic regulations.",
+      grades: [
+        { grade: "O", points: 10, label: "Outstanding" },
+        { grade: "A+", points: 9, label: "Excellent" },
+        { grade: "A", points: 8, label: "Very Good" },
+        { grade: "B+", points: 7, label: "Good" },
+        { grade: "B", points: 6, label: "Above Average" },
+        { grade: "C", points: 5, label: "Average" },
+        { grade: "P", points: 4, label: "Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+        { grade: "AB", points: 0, label: "Absent", fail: true },
+      ],
+    },
+  ],
+  lpu: [
+    {
+      id: "lpu-10",
+      name: "LPU – 10-point (O to F)",
+      description: "Lovely Professional University letter grades (relative grading decides the letter; points are fixed).",
+      grades: [
+        { grade: "O", points: 10, label: "Outstanding" },
+        { grade: "A+", points: 9, label: "Excellent" },
+        { grade: "A", points: 8, label: "Very Good" },
+        { grade: "B+", points: 7, label: "Good" },
+        { grade: "B", points: 6, label: "Above Average" },
+        { grade: "C", points: 5, label: "Average" },
+        { grade: "D", points: 4, label: "Pass" },
+        { grade: "E", points: 0, label: "Re-appear", fail: true },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+        { grade: "G", points: 0, label: "Backlog / absent", fail: true },
+      ],
+    },
+  ],
+  "anna-r2021": [
+    {
+      id: "anna-r2021",
+      name: "Anna University – Regulations 2021 (UG/PG)",
+      description: "R2021 only. RA, SA, W and U are not counted in GPA/CGPA until the course is cleared. Do not use for R2017 or R2013.",
+      grades: [
+        { grade: "O", points: 10, range: "91 – 100", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "81 – 90", label: "Excellent" },
+        { grade: "A", points: 8, range: "71 – 80", label: "Very Good" },
+        { grade: "B+", points: 7, range: "61 – 70", label: "Good" },
+        { grade: "B", points: 6, range: "51 – 60", label: "Average" },
+        { grade: "C", points: 5, range: "50", label: "Satisfactory" },
+        { grade: "RA", points: 0, range: "< 50", label: "Re-appearance", fail: true },
+        { grade: "SA", points: 0, label: "Shortage of attendance", fail: true },
+        { grade: "W", points: 0, label: "Withdrawal", fail: true },
       ],
     },
   ],

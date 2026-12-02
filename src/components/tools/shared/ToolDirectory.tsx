@@ -6,32 +6,43 @@ import { useMemo, useState } from "react";
 export type DirTool = { slug: string; title: string; short: string; description: string; icon: string; accent: string; group: string; section: string; url: string };
 
 export const SECTIONS: { name: string; groups: string[] }[] = [
-  { name: "Academic Calculators", groups: ["SGPA Calculators", "CGPA Calculators", "CGPA to Percentage", "Internal Marks Calculators", "Percentile Calculators"] },
-  { name: "Marks & Passing Calculators", groups: ["Marks & Passing Calculators"] },
-  { name: "Attendance Calculators", groups: ["Attendance Calculators"] },
-  { name: "Career & Verification Tools", groups: ["Career & Verification Tools"] },
-  { name: "Practice & Learning", groups: ["Practice Tests"] },
-  { name: "Developer Tools", groups: ["Developer Tools"] },
-];
+  "University CGPA Calculators",
+  "GPA and SGPA Calculators",
+  "CGPA to Percentage Calculators",
+  "Attendance Calculators",
+  "Internal Marks Calculators",
+  "Marks & Passing Calculators",
+  "Exam Practice Tests",
+  "Computer and Accounting Quizzes",
+  "Salary and Number Converters",
+  "Engineering and Technical Tools",
+  "Career & Verification Tools",
+].map((name) => ({ name, groups: [name] }));
 
 export default function ToolDirectory({ tools }: { tools: DirTool[] }) {
   const [q, setQ] = useState("");
+  const [cat, setCat] = useState("All");
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return tools;
-    return tools.filter((t) => `${t.title} ${t.short} ${t.description} ${t.group} ${t.section}`.toLowerCase().includes(s));
-  }, [q, tools]);
+    return tools.filter((t) => (cat === "All" || t.section === cat) && (!s || `${t.title} ${t.short} ${t.description} ${t.group} ${t.section}`.toLowerCase().includes(s)));
+  }, [q, cat, tools]);
 
   return (
     <div>
-      <div className="max-w-xl mx-auto mb-10">
+      <div className="max-w-3xl mx-auto mb-10">
         <label htmlFor="tool-search" className="sr-only">Search tools</label>
         <div className="relative">
           <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" aria-hidden="true">search</span>
           <input id="tool-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tools – e.g. VTU, attendance, percentile"
             className="w-full rounded-2xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-zinc-950 pl-12 pr-4 py-3.5 text-[15px] text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
         </div>
-        {q && <p className="mt-2 text-[13px] text-zinc-500 text-center" aria-live="polite">{filtered.length} tool{filtered.length === 1 ? "" : "s"} found</p>}
+        <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
+          {["All", ...SECTIONS.map((x) => x.name).filter((n) => tools.some((t) => t.section === n))].map((n) => (
+            <button key={n} type="button" aria-pressed={cat === n} onClick={() => setCat(n)}
+              className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold border transition-colors ${cat === n ? "bg-brand-orange text-white border-brand-orange" : "border-zinc-300 dark:border-white/15 text-zinc-600 dark:text-zinc-400 hover:border-brand-orange/50"}`}>{n}</button>
+          ))}
+        </div>
+        {(q || cat !== "All") && <p className="mt-2 text-[13px] text-zinc-500 text-center" aria-live="polite">{filtered.length} tool{filtered.length === 1 ? "" : "s"} found</p>}
       </div>
 
       {filtered.length === 0 && <p className="text-center text-zinc-500">No tools match “{q}”.</p>}

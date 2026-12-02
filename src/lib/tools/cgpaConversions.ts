@@ -52,7 +52,7 @@ export function sppu2019(c: number) {
   };
 }
 
-export type ConverterKey = "sppu" | "dbatu" | "ktu" | "vtu" | "gtu" | "aktu" | "ipu" | "klu";
+export type ConverterKey = "sppu" | "dbatu" | "ktu" | "vtu" | "gtu" | "aktu" | "ipu" | "klu" | "mjpru" | "mu" | "du";
 
 export const CONVERSIONS: Record<ConverterKey, ConversionScheme[]> = {
   sppu: [
@@ -85,6 +85,16 @@ export const CONVERSIONS: Record<ConverterKey, ConversionScheme[]> = {
   ],
   klu: [
     { id: "klu-075", label: "(CGPA − 0.75) × 10", formula: "(CGPA − 0.75) × 10", source: "Commonly cited for KL University – not confirmed from an official KLEF document", verified: false, convert: minusThenTimes(0.75, 10) },
+  ],
+  mjpru: [
+    { id: "mjpru-x10", label: "CGPA × 10 (default)", formula: "CGPA × 10", source: "No official MJPRU conversion circular could be located – check your marksheet or ask your college", verified: false, convert: multiply(10) },
+    { id: "mjpru-x95", label: "CGPA × 9.5 (UGC-style)", formula: "CGPA × 9.5", source: "UGC-CBCS style multiplier used by many state universities – not confirmed for MJPRU", verified: false, convert: multiply(9.5) },
+  ],
+  mu: [
+    { id: "mu-10pt", label: "10-point CGPI (2016-17 onwards, CBCS/NEP)", formula: "7.25 × CGPI + 11", source: "University of Mumbai circular on 10-point grading and CGPI-to-percentage equivalence (applicable to CBCS programmes from 2016-17)", verified: true, convert: (c) => ({ percent: 7.25 * c + 11, working: `7.25 × ${fmt(c)} + 11 = ${fmt(7.25 * c)} + 11 = ${fmt(7.25 * c + 11)}` }) },
+  ],
+  du: [
+    { id: "du-95", label: "CBCS / LOCF / NEP-UGCF – CGPA × 9.5", formula: "CGPA × 9.5", source: "University of Delhi CBCS grading ordinance (UGC CBCS guideline: percentage = CGPA × 9.5)", verified: true, convert: multiply(9.5) },
   ],
 };
 

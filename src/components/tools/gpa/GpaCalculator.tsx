@@ -153,7 +153,7 @@ export default function GpaCalculator({
               {grades.map((g, i) => (
                 <label key={g.grade} className="flex flex-col gap-1 text-[12px] font-bold text-zinc-700 dark:text-zinc-300">
                   {g.grade}
-                  <input type="number" step="0.5" min={0} max={10} value={g.points}
+                  <input type="number" step="any" min={0} max={10} value={g.points}
                     onChange={(e) => {
                       const v = Math.max(0, Math.min(10, parseFloat(e.target.value) || 0));
                       setCustom(grades.map((x, j) => (j === i ? { ...x, points: v } : x)));
