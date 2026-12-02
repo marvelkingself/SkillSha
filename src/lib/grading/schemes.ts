@@ -7,7 +7,7 @@ export type GradeScheme = {
   grades: Grade[];
 };
 
-export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit";
+export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit" | "kalasalingam";
 
 export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
   ktu: [
@@ -115,6 +115,37 @@ export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
         { grade: "C", points: 6, range: "50 – 59", label: "Average" },
         { grade: "D", points: 5, range: "40 – 49", label: "Below Average" },
         { grade: "F", points: 0, range: "< 40", label: "Fail", fail: true },
+      ],
+    },
+  ],
+  kalasalingam: [
+    {
+      id: "kare-10",
+      name: "KARE – 10-point (O, A+, A, B+, B, C)",
+      description: "Kalasalingam Academy of Research and Education 10-point letter grades used in most UG/PG regulations.",
+      grades: [
+        { grade: "O", points: 10, label: "Outstanding" },
+        { grade: "A+", points: 9, label: "Excellent" },
+        { grade: "A", points: 8, label: "Very Good" },
+        { grade: "B+", points: 7, label: "Good" },
+        { grade: "B", points: 6, label: "Above Average" },
+        { grade: "C", points: 5, label: "Pass" },
+        { grade: "U", points: 0, label: "Reappear (fail)", fail: true },
+        { grade: "AB", points: 0, label: "Absent", fail: true },
+      ],
+    },
+    {
+      id: "kare-2025",
+      name: "KARE – alternate scale (O, A, B, C, D, E)",
+      description: "Letter set seen in some newer KARE regulations. Grade points are the same 10 → 5 ladder.",
+      grades: [
+        { grade: "O", points: 10, label: "Outstanding" },
+        { grade: "A", points: 9, label: "Excellent" },
+        { grade: "B", points: 8, label: "Very Good" },
+        { grade: "C", points: 7, label: "Good" },
+        { grade: "D", points: 6, label: "Average" },
+        { grade: "E", points: 5, label: "Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
       ],
     },
   ],

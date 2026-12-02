@@ -3,7 +3,7 @@ export type SkillshaTool = {
   title: string;
   short: string;
   description: string;
-  category: "University Calculators" | "Developer Tools" | "Student Tools";
+  category: "University Calculators" | "Developer Tools" | "Student Tools" | "Practice & Learning";
   icon: string; // material symbol name
   accent: string; // tailwind text color class
 };
@@ -83,6 +83,118 @@ export const SKILLSHA_TOOLS: SkillshaTool[] = [
     icon: "event_available",
     accent: "text-amber-600",
   },
+  {
+    slug: "sppu-cgpa-to-percentage-calculator",
+    title: "SPPU CGPA to Percentage Calculator",
+    short: "SPPU CGPA to Percentage",
+    description: "Convert Savitribai Phule Pune University CGPA to percentage using the 2019-pattern grade-band formula or older patterns.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-sky-600",
+  },
+  {
+    slug: "dbatu-cgpa-to-percentage-calculator",
+    title: "DBATU CGPA to Percentage Calculator",
+    short: "DBATU CGPA to Percentage",
+    description: "Convert Dr. Babasaheb Ambedkar Technological University CGPA to percentage with a scheme selector and full working.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-cyan-600",
+  },
+  {
+    slug: "ktu-cgpa-to-percentage-calculator",
+    title: "KTU CGPA to Percentage Calculator",
+    short: "KTU CGPA to Percentage",
+    description: "Convert KTU CGPA to percentage under the current 2019-scheme order (CGPA × 10) or the earlier 10 × CGPA − 2.5 rule.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-blue-600",
+  },
+  {
+    slug: "vtu-cgpa-to-percentage-calculator",
+    title: "VTU CGPA to Percentage Calculator",
+    short: "VTU CGPA to Percentage",
+    description: "Convert VTU CGPA to percentage for 2015/2017/2018 schemes ((CGPA − 0.75) × 10) and 2021/2022 schemes (CGPA × 10).",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-red-600",
+  },
+  {
+    slug: "kalasalingam-cgpa-calculator",
+    title: "Kalasalingam CGPA Calculator With Kalasalingam Grade Points",
+    short: "Kalasalingam CGPA Calculator",
+    description: "Calculate KARE SGPA for each semester and overall CGPA using Kalasalingam's 10-point grade points.",
+    category: "University Calculators",
+    icon: "history_edu",
+    accent: "text-lime-600",
+  },
+  {
+    slug: "jntua-attendance-calculator",
+    title: "JNTUA Attendance Calculator: Stay Above 75%",
+    short: "JNTUA Attendance Calculator",
+    description: "See your JNTUA attendance %, how many classes you must attend to reach 75%, and how many you can miss.",
+    category: "Student Tools",
+    icon: "fact_check",
+    accent: "text-amber-600",
+  },
+  {
+    slug: "anna-university-passing-marks-calculator",
+    title: "Anna University Passing Marks Calculator",
+    short: "Anna University Passing Marks",
+    description: "Find the minimum end-semester marks you need to pass under Anna University R2021 or R2017 rules.",
+    category: "Student Tools",
+    icon: "rule",
+    accent: "text-fuchsia-600",
+  },
+  {
+    slug: "internal-marks-calculator",
+    title: "Internal Marks Calculator: Weighted Internals and Your Pass Target",
+    short: "Internal Marks Calculator",
+    description: "Combine assignments, quizzes, mid-terms and more into a weighted internal score and see the final-exam marks you need.",
+    category: "Student Tools",
+    icon: "calculate",
+    accent: "text-emerald-600",
+  },
+  {
+    slug: "percentile-calculator",
+    title: "Percentile Calculator: Where Does a Value Stand?",
+    short: "Percentile Calculator",
+    description: "Find the percentile rank of a score in a dataset, or the value at any percentile, with ties handled and a chart.",
+    category: "Student Tools",
+    icon: "bar_chart",
+    accent: "text-purple-600",
+  },
+  {
+    slug: "adca-practice-test",
+    title: "ADCA Practice Test: Fundamentals, Office, Internet and Tally",
+    short: "ADCA Practice Test",
+    description: "Timed ADCA mock test with 200+ questions on computer fundamentals, MS Office, internet, Tally and more, with explanations.",
+    category: "Practice & Learning",
+    icon: "quiz",
+    accent: "text-orange-600",
+  },
 ];
+
+/** Directory sub-groups shown on /tool. */
+export const TOOL_SUBGROUPS: Record<string, string> = {
+  "ktu-sgpa-calculator": "SGPA Calculators",
+  "manipal-gpa-calculator": "CGPA Calculators",
+  "vit-cgpa-calculator": "CGPA Calculators",
+  "nirma-university-cgpa-calculator": "CGPA Calculators",
+  "gitam-cgpa-calculator": "CGPA Calculators",
+  "kiit-cgpa-calculator": "SGPA Calculators",
+  "kalasalingam-cgpa-calculator": "CGPA Calculators",
+  "sppu-cgpa-to-percentage-calculator": "CGPA to Percentage",
+  "dbatu-cgpa-to-percentage-calculator": "CGPA to Percentage",
+  "ktu-cgpa-to-percentage-calculator": "CGPA to Percentage",
+  "vtu-cgpa-to-percentage-calculator": "CGPA to Percentage",
+  "kl-university-attendance-calculator": "Attendance Calculators",
+  "jntua-attendance-calculator": "Attendance Calculators",
+  "anna-university-passing-marks-calculator": "Passing Marks Calculators",
+  "internal-marks-calculator": "Internal Marks Calculators",
+  "percentile-calculator": "Percentile Calculators",
+  "adca-practice-test": "Practice Tests",
+  "sql-online-compiler": "Developer Tools",
+};
 
 export const toolUrl = (slug: string) => `${TOOL_BASE}/${slug}`;

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SKILLSHA_TOOLS, TOOL_BASE, toolUrl } from "@/data/skillsha-tools";
+import { SKILLSHA_TOOLS, TOOL_BASE, TOOL_SUBGROUPS, toolUrl } from "@/data/skillsha-tools";
+import ToolDirectory, { type DirTool } from "@/components/tools/shared/ToolDirectory";
 
 const TITLE = "Free Student & Developer Tools – CGPA Calculators, SQL Compiler | Skillsha";
 const DESC =
-  "Free Skillsha tools for students: university SGPA/CGPA calculators for KTU, VIT, Manipal, Nirma, GITAM and KIIT, an online SQL compiler and a KL University attendance calculator.";
+  "Free Skillsha tools: SGPA/CGPA calculators (KTU, VIT, Manipal, Kalasalingam…), CGPA to percentage converters (SPPU, VTU, KTU, DBATU), attendance, passing and internal marks calculators, a percentile calculator, an ADCA practice test and an SQL compiler.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -17,7 +18,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["https://skillsha.com/files/logo-icon.png"] },
 };
 
-const CATEGORIES = ["University Calculators", "Developer Tools", "Student Tools"] as const;
+const sectionOf = (group: string) => (group === "Practice Tests" ? "Practice & Learning" : group === "Developer Tools" ? "Developer Tools" : "Academic Calculators");
+const dirTools: DirTool[] = SKILLSHA_TOOLS.map((t) => {
+  const group = TOOL_SUBGROUPS[t.slug] ?? "Developer Tools";
+  return { slug: t.slug, title: t.title, short: t.short, description: t.description, icon: t.icon, accent: t.accent, group, section: sectionOf(group), url: toolUrl(t.slug) };
+});
 
 const MORE_TOOLS = [
   { href: "/tools/ats-resume-checker", label: "ATS Resume Checker" },
@@ -76,30 +81,7 @@ export default function ToolHubPage() {
             </p>
           </header>
 
-          {CATEGORIES.map((cat) => {
-            const items = SKILLSHA_TOOLS.filter((t) => t.category === cat);
-            if (!items.length) return null;
-            return (
-              <section key={cat} className="mb-12" aria-labelledby={`cat-${cat}`}>
-                <h2 id={`cat-${cat}`} className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-white mb-5">{cat}</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {items.map((t) => (
-                    <Link key={t.slug} href={`/tool/${t.slug}`} prefetch
-                      className="group relative p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/40 hover:border-brand-orange/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(37,99,235,0.08)] transition-all duration-300">
-                      <div className="w-12 h-12 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 flex items-center justify-center mb-4">
-                        <span className={`material-symbols-outlined ${t.accent} text-[26px]`} aria-hidden="true">{t.icon}</span>
-                      </div>
-                      <h3 className="text-[16px] font-bold text-zinc-900 dark:text-white group-hover:text-brand-orange transition-colors">{t.short}</h3>
-                      <p className="mt-2 text-[13.5px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{t.description}</p>
-                      <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-brand-orange">
-                        Open tool <span className="transition-transform group-hover:translate-x-1">→</span>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+          <ToolDirectory tools={dirTools} />
 
           <section className="mt-6 p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02]" aria-labelledby="more-tools">
             <h2 id="more-tools" className="text-lg font-bold text-zinc-900 dark:text-white mb-3">More career &amp; utility tools</h2>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SKILLSHA_TOOLS, TOOL_BASE, toolUrl } from "@/data/skillsha-tools";
+import { SKILLSHA_TOOLS, TOOL_BASE, TOOL_SUBGROUPS, toolUrl } from "@/data/skillsha-tools";
 
 export type Faq = { q: string; a: string };
 
@@ -50,7 +50,14 @@ export default function ToolPageShell({ slug, title, badge, intro, description, 
     ],
   };
 
-  const related = SKILLSHA_TOOLS.filter((t) => t.slug !== slug);
+  const self = SKILLSHA_TOOLS.find((t) => t.slug === slug);
+  const score = (t: (typeof SKILLSHA_TOOLS)[number]) =>
+    (TOOL_SUBGROUPS[t.slug] === TOOL_SUBGROUPS[slug] ? 2 : 0) + (t.category === self?.category ? 1 : 0);
+  const related = SKILLSHA_TOOLS.filter((t) => t.slug !== slug)
+    .map((t, i) => ({ t, s: score(t), i }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, 6)
+    .map((x) => x.t);
 
   return (
     <>
