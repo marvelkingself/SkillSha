@@ -23,7 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/careers",
     "/roadmaps",
     "/success-stories",
-    "/hiring-partners"
+    "/hiring-partners",
+    "/tool/kl-university-attendance-calculator"
   ];
 
   const staticPages = staticRoutes.map((route) => ({
