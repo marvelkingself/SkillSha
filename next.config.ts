@@ -18,11 +18,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
     {
-        "source": "/tool",
-        "destination": "/tools",
-        "permanent": true
-    },
-    {
         "source": "/digital-marketing-with-gen-ai",
         "destination": "/course/digital-marketing-course-with-gen-ai",
         "permanent": true

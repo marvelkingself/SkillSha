@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { COURSES_DATA, getCourseSlugById } from "@/data/courses";
 import { CITIES_LIST } from "@/data/cities";
+import { SKILLSHA_TOOLS } from "@/data/skillsha-tools";
 import { blogFileManager } from "@/lib/blog-agent/file-manager";
 import fs from "fs";
 import path from "path";
@@ -24,7 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/roadmaps",
     "/success-stories",
     "/hiring-partners",
-    "/tool/kl-university-attendance-calculator"
+    "/tool",
+    ...SKILLSHA_TOOLS.map((t) => `/tool/${t.slug}`)
   ];
 
   const staticPages = staticRoutes.map((route) => ({

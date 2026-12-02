@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import KlAttendanceCalculator from "@/components/tools/kl-attendance/KlAttendanceCalculator";
+import { SKILLSHA_TOOLS } from "@/data/skillsha-tools";
 
 const PAGE_URL = "https://skillsha.com/tool/kl-university-attendance-calculator";
 const TITLE = "KL University Attendance Calculator – Free Online Attendance Tool | Skillsha";
@@ -80,7 +81,7 @@ export default function KlUniversityAttendanceCalculatorPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://skillsha.com/" },
-          { "@type": "ListItem", position: 2, name: "Tools", item: "https://skillsha.com/tool/" },
+          { "@type": "ListItem", position: 2, name: "Tools", item: "https://skillsha.com/tool" },
           { "@type": "ListItem", position: 3, name: "KL University Attendance Calculator", item: PAGE_URL },
         ],
       },
@@ -169,6 +170,18 @@ export default function KlUniversityAttendanceCalculatorPage() {
                   </summary>
                   <p className="mt-3 text-[14px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{f.a}</p>
                 </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-16 max-w-4xl mx-auto" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight mb-6">Related Skillsha tools</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SKILLSHA_TOOLS.filter((t) => t.slug !== "kl-university-attendance-calculator").map((t) => (
+                <Link key={t.slug} href={`/tool/${t.slug}`} className="group p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-zinc-900/40 hover:border-brand-orange/40 transition-all">
+                  <h3 className="text-[15px] font-bold text-zinc-900 dark:text-white group-hover:text-brand-orange">{t.short}</h3>
+                  <p className="mt-1 text-[13px] text-zinc-600 dark:text-zinc-400">{t.description}</p>
+                </Link>
               ))}
             </div>
           </section>

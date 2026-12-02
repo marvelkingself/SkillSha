@@ -1,0 +1,140 @@
+export type Grade = { grade: string; points: number; range?: string; label?: string; fail?: boolean };
+
+export type GradeScheme = {
+  id: string;
+  name: string;
+  description: string;
+  grades: Grade[];
+};
+
+export type UniversityKey = "ktu" | "manipal" | "vit" | "nirma" | "gitam" | "kiit";
+
+export const SCHEMES: Record<UniversityKey, GradeScheme[]> = {
+  ktu: [
+    {
+      id: "ktu-2019",
+      name: "KTU 2019 Scheme (B.Tech)",
+      description: "APJ Abdul Kalam Technological University 10-point scale with half-point steps.",
+      grades: [
+        { grade: "S", points: 10, range: "≥ 90%", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "85 – < 90%", label: "Excellent" },
+        { grade: "A", points: 8.5, range: "80 – < 85%", label: "Very Good" },
+        { grade: "B+", points: 8, range: "75 – < 80%", label: "Good" },
+        { grade: "B", points: 7.5, range: "70 – < 75%", label: "Above Average" },
+        { grade: "C+", points: 7, range: "65 – < 70%", label: "Average" },
+        { grade: "C", points: 6.5, range: "60 – < 65%", label: "Satisfactory" },
+        { grade: "D", points: 6, range: "55 – < 60%", label: "Marginal" },
+        { grade: "P", points: 5.5, range: "50 – < 55%", label: "Pass" },
+        { grade: "F", points: 0, range: "< 50%", label: "Fail", fail: true },
+        { grade: "FE", points: 0, label: "Failed – not eligible (attendance)", fail: true },
+        { grade: "I", points: 0, label: "Incomplete", fail: true },
+        { grade: "Ab", points: 0, label: "Absent", fail: true },
+      ],
+    },
+  ],
+  manipal: [
+    {
+      id: "mit-manipal",
+      name: "MIT Manipal (MAHE) – 10-point",
+      description: "Manipal Institute of Technology letter grades. Letters may be relative (class mean & σ), points are fixed.",
+      grades: [
+        { grade: "A+", points: 10, label: "Outstanding" },
+        { grade: "A", points: 9, label: "Excellent" },
+        { grade: "B", points: 8, label: "Very Good" },
+        { grade: "C", points: 7, label: "Good" },
+        { grade: "D", points: 6, label: "Fair" },
+        { grade: "E", points: 5, label: "Pass (minimum)" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+        { grade: "I", points: 0, label: "Incomplete", fail: true },
+        { grade: "DT", points: 0, label: "Detained", fail: true },
+      ],
+    },
+  ],
+  vit: [
+    {
+      id: "vit-ffcs",
+      name: "VIT FFCS – 10-point",
+      description: "Vellore Institute of Technology grading under the Fully Flexible Credit System.",
+      grades: [
+        { grade: "S", points: 10, label: "Superior" },
+        { grade: "A", points: 9, label: "Excellent" },
+        { grade: "B", points: 8, label: "Very Good" },
+        { grade: "C", points: 7, label: "Good" },
+        { grade: "D", points: 6, label: "Average" },
+        { grade: "E", points: 5, label: "Pass" },
+        { grade: "F", points: 0, label: "Fail", fail: true },
+        { grade: "N", points: 0, label: "Insufficient attendance / component fail", fail: true },
+      ],
+    },
+  ],
+  nirma: [
+    {
+      id: "nirma-it-cbcs",
+      name: "Nirma Institute of Technology (CBCS)",
+      description: "Nirma University absolute grading on a 10-point scale.",
+      grades: [
+        { grade: "O", points: 10, range: "≥ 91%", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "81 – 90%", label: "Excellent" },
+        { grade: "A", points: 8, range: "71 – 80%", label: "Very Good" },
+        { grade: "B+", points: 7, range: "61 – 70%", label: "Good" },
+        { grade: "B", points: 6, range: "51 – 60%", label: "Above Average" },
+        { grade: "C", points: 5, range: "46 – 50%", label: "Average" },
+        { grade: "P", points: 4, range: "40 – 45%", label: "Pass" },
+        { grade: "F", points: 0, range: "< 40%", label: "Fail", fail: true },
+        { grade: "Ab", points: 0, label: "Absent", fail: true },
+      ],
+    },
+  ],
+  gitam: [
+    {
+      id: "gitam-10",
+      name: "GITAM – 10-point",
+      description: "GITAM (Deemed to be University) letter grades; absolute or relative grading depending on course.",
+      grades: [
+        { grade: "O", points: 10, range: "≥ 90%", label: "Outstanding" },
+        { grade: "A+", points: 9, range: "80 – 89%", label: "Excellent" },
+        { grade: "A", points: 8, range: "70 – 79%", label: "Very Good" },
+        { grade: "B+", points: 7, range: "60 – 69%", label: "Good" },
+        { grade: "B", points: 6, range: "50 – 59%", label: "Above Average" },
+        { grade: "C", points: 5, range: "45 – 49%", label: "Average" },
+        { grade: "P", points: 4, range: "40 – 44%", label: "Pass" },
+        { grade: "F", points: 0, range: "< 40%", label: "Fail", fail: true },
+      ],
+    },
+  ],
+  kiit: [
+    {
+      id: "kiit-10",
+      name: "KIIT – 10-point",
+      description: "KIIT Deemed to be University absolute grading.",
+      grades: [
+        { grade: "O", points: 10, range: "90 – 100", label: "Outstanding" },
+        { grade: "E", points: 9, range: "80 – 89", label: "Excellent" },
+        { grade: "A", points: 8, range: "70 – 79", label: "Very Good" },
+        { grade: "B", points: 7, range: "60 – 69", label: "Good" },
+        { grade: "C", points: 6, range: "50 – 59", label: "Average" },
+        { grade: "D", points: 5, range: "40 – 49", label: "Below Average" },
+        { grade: "F", points: 0, range: "< 40", label: "Fail", fail: true },
+      ],
+    },
+  ],
+};
+
+export type CourseRow = { credits: number; points: number };
+
+/** Credit-weighted average: Σ(Cᵢ × Gᵢ) / ΣCᵢ. Returns 0 when no credits. */
+export function computeGPA(rows: CourseRow[]) {
+  let credits = 0;
+  let weighted = 0;
+  for (const r of rows) {
+    if (!(r.credits > 0)) continue;
+    credits += r.credits;
+    weighted += r.credits * r.points;
+  }
+  return { credits, weighted, gpa: credits > 0 ? weighted / credits : 0 };
+}
+
+/** CGPA across semesters = Σ all weighted points / Σ all credits. */
+export function computeCGPA(semesters: CourseRow[][]) {
+  return computeGPA(semesters.flat());
+}
