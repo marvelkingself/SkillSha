@@ -177,3 +177,18 @@ export function Note({ children }: { children: ReactNode }) {
 export function Formula({ children }: { children: ReactNode }) {
   return <div className="p-4 rounded-2xl bg-zinc-900 text-white font-mono text-[14px] overflow-x-auto">{children}</div>;
 }
+
+/** Sources and review information (E-E-A-T). Lists only real, linkable references. */
+export function Sources({ items, reviewed }: { items: { label: string; href: string }[]; reviewed: string }) {
+  return (
+    <section aria-labelledby="sources-h">
+      <h2 id="sources-h" className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight mb-4">Sources and review</h2>
+      <ul className="space-y-2 text-[15px] list-disc pl-5 text-zinc-700 dark:text-zinc-300">
+        {items.map((s) => (
+          <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="text-brand-orange font-semibold hover:underline">{s.label}</a></li>
+        ))}
+      </ul>
+      <p className="mt-4 text-[13px] text-zinc-500">Prepared and reviewed by the Skillsha Editorial Team · Last reviewed {reviewed}. Found an error or a newer official rule? Tell us through the contact page and we will update this tool.</p>
+    </section>
+  );
+}

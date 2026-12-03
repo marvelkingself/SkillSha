@@ -26,6 +26,10 @@ const isAnswered = (r: Response) => !(r === null || (Array.isArray(r) && r.lengt
 
 export default function MockTestEngine({ exam }: { exam: ExamId }) {
   const cfg = EXAMS[exam];
+  const isGate = exam === "gate-da" || exam === "gate-cse";
+  const per1 = exam === "ltim" ? 1 : 4;
+  const saveKey = `skillsha-mock-${exam}`;
+  const [saved, setSaved] = useState<null | { at: number; n: number }>(null);
   const [phase, setPhase] = useState<"setup" | "loading" | "test" | "result">("setup");
   const [variant, setVariant] = useState(-1); // -1 = full
   const [items, setItems] = useState<Item[]>([]);
@@ -83,11 +87,34 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
 
   const submit = useCallback(() => {
     setTaken(Math.min(Math.round((Date.now() - startedAt) / 1000), plan.minutes * 60));
+    try { localStorage.removeItem(saveKey); } catch {}
+    setSaved(null);
     setConfirm(false);
     setFilter("all");
     setPhase("result");
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [startedAt, plan.minutes]);
+  }, [startedAt, plan.minutes, saveKey]);
+
+  // Auto-save the attempt so a refresh or accidental close does not lose answers.
+  useEffect(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(saveKey) || "null");
+      if (s && Array.isArray(s.items) && s.left > 0) setSaved({ at: s.at, n: s.items.length });
+    } catch {}
+  }, [saveKey]);
+  useEffect(() => {
+    if (phase !== "test") return;
+    try { localStorage.setItem(saveKey, JSON.stringify({ variant, items, resp, marked, visited, cur, left, total: plan.minutes * 60, at: Date.now() })); } catch {}
+  }, [phase, variant, items, resp, marked, visited, cur, left, plan.minutes, saveKey]);
+  const resume = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(saveKey) || "null");
+      if (!s) return;
+      setVariant(s.variant); setItems(s.items); setResp(s.resp); setMarked(s.marked); setVisited(s.visited); setCur(s.cur); setLeft(s.left);
+      setStartedAt(Date.now() - (s.total - s.left) * 1000);
+      setPhase("test");
+    } catch { setSaved(null); }
+  };
 
   useEffect(() => {
     if (phase !== "test") return;
@@ -114,13 +141,13 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
     if (phase !== "result") return null;
     const per = items.map((it, i) => scoreOne(exam, it.q, it.key, resp[i]));
     const total = per.reduce((s, p) => s + p.marks, 0);
-    const max = items.reduce((s, it) => s + (exam === "gate-da" ? it.q.marks : 4), 0);
+    const max = items.reduce((s, it) => s + (isGate ? it.q.marks : per1), 0);
     const bySec = plan.sections.map((s) => {
       const ids = items.map((it, i) => (it.q.category === s.name ? i : -1)).filter((i) => i >= 0);
       const c = ids.filter((i) => per[i].verdict === "correct").length;
       const w = ids.filter((i) => per[i].verdict === "incorrect").length;
       const marks = ids.reduce((x, i) => x + per[i].marks, 0);
-      const smax = ids.reduce((x, i) => x + (exam === "gate-da" ? items[i].q.marks : 4), 0);
+      const smax = ids.reduce((x, i) => x + (isGate ? items[i].q.marks : per1), 0);
       return { name: s.name, n: ids.length, c, w, u: ids.length - c - w, marks, max: smax };
     });
     const c = per.filter((p) => p.verdict === "correct").length;
@@ -163,6 +190,12 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
           {cfg.markingText.map((t) => <li key={t}>{t}</li>)}
           <li>The timer starts when you press Start and the test submits automatically when it reaches zero.</li>
         </ul>
+        {saved && phase === "setup" && (
+          <div className="mt-5 rounded-2xl border border-brand-orange/40 bg-brand-orange/5 p-4 flex flex-wrap items-center justify-between gap-3 text-[14px]">
+            <span>You have an unfinished attempt ({saved.n} questions) saved on this device.</span>
+            <span className="flex gap-2"><button type="button" onClick={resume} className={`${btn} bg-brand-orange text-white`}>Resume attempt</button><button type="button" onClick={() => { try { localStorage.removeItem(saveKey); } catch {} setSaved(null); }} className={`${btn} border border-zinc-300 dark:border-white/15`}>Discard</button></span>
+          </div>
+        )}
         {loadError && <p role="alert" className="mt-4 text-[13px] font-semibold text-red-600">{loadError}</p>}
         <button type="button" onClick={start} disabled={phase === "loading"} className={`${btn} mt-6 w-full sm:w-auto bg-brand-orange text-white hover:opacity-90 disabled:opacity-60 px-8 py-3 text-[15px]`}>
           {phase === "loading" ? "Loading questions…" : `Start ${cfg.name} mock test`}
@@ -197,7 +230,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
                 </div>
               ))}
               <div className="col-span-2 sm:col-span-4 text-[13px] text-zinc-600 dark:text-zinc-400">
-                Accuracy: <b>{results.c + results.w ? Math.round((results.c / (results.c + results.w)) * 100) : 0}%</b> of attempted questions. {exam === "gate-da" ? "Practice score only – not a GATE score." : "Practice score using +4 / −1 marking."}
+                Accuracy: <b>{results.c + results.w ? Math.round((results.c / (results.c + results.w)) * 100) : 0}%</b> of attempted questions. {isGate ? "Practice score only – not a GATE score." : exam === "ltim" ? "Practice score: +1 per correct answer, no negative marking." : "Practice score using +4 / −1 marking."}
               </div>
             </div>
           </div>
@@ -241,7 +274,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
                   <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
                     <span className="text-zinc-500">Q{i + 1} · {it.q.category}</span>
                     <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10 uppercase">{it.q.type}</span>
-                    {exam === "gate-da" && <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10">{it.q.marks} mark{it.q.marks > 1 ? "s" : ""}</span>}
+                    {isGate && <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10">{it.q.marks} mark{it.q.marks > 1 ? "s" : ""}</span>}
                     <span className={`ml-auto px-2 py-0.5 rounded-full ${v.verdict === "correct" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : v.verdict === "skipped" ? "bg-zinc-100 dark:bg-white/10 text-zinc-500" : "bg-red-500/10 text-red-700 dark:text-red-400"}`}>{v.verdict} ({v.marks > 0 ? "+" : ""}{r2(v.marks)})</span>
                   </div>
                   <p className="mt-2 text-[15px] text-zinc-900 dark:text-white whitespace-pre-line">{it.q.q}</p>
@@ -336,7 +369,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
           <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-zinc-500">
             <span>Question {cur + 1} of {items.length}</span>
             <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10 uppercase">{it.q.type === "mcq" ? "Single correct" : it.q.type === "msq" ? "One or more correct" : "Numerical answer"}</span>
-            <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10">{exam === "gate-da" ? `${it.q.marks} mark${it.q.marks > 1 ? "s" : ""}${it.q.type === "mcq" ? ` · −${it.q.marks === 1 ? "1/3" : "2/3"}` : " · no negative"}` : "+4 / −1"}</span>
+            <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10">{isGate ? `${it.q.marks} mark${it.q.marks > 1 ? "s" : ""}${it.q.type === "mcq" ? ` · −${it.q.marks === 1 ? "1/3" : "2/3"}` : " · no negative"}` : exam === "ltim" ? "+1, no negative" : "+4 / $11"}</span>
           </div>
           <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-zinc-900 dark:text-white whitespace-pre-line">{it.q.q}</p>
 

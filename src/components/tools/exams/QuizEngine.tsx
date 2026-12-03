@@ -24,6 +24,7 @@ export default function QuizEngine({ quiz }: { quiz: QuizId }) {
   const [phase, setPhase] = useState<"setup" | "quiz" | "result">("setup");
   const [cats, setCats] = useState<string[]>(cfg.categories);
   const [level, setLevel] = useState<"all" | Difficulty>("all");
+  const [preset, setPreset] = useState("");
   const [count, setCount] = useState(20);
   const [minutes, setMinutes] = useState(20);
   const [mode, setMode] = useState<"practice" | "exam">("practice");
@@ -62,7 +63,11 @@ export default function QuizEngine({ quiz }: { quiz: QuizId }) {
 
   const start = () => {
     const n = Math.min(count, pool.length);
-    const picked = shuffle(pool).slice(0, n).map((q) => ({ ...q, order: shuffle([0, 1, 2, 3]) }));
+    retry(shuffle(pool).slice(0, n));
+  };
+  const retry = (qs: QuizQ[]) => {
+    const picked = shuffle(qs).map((q) => ({ ...q, order: shuffle([0, 1, 2, 3]) }));
+    const n = picked.length;
     setItems(picked);
     setAns(Array(n).fill(null));
     setFlag(Array(n).fill(false));
@@ -89,6 +94,19 @@ export default function QuizEngine({ quiz }: { quiz: QuizId }) {
           </div>
         </div>
         <div className="p-5 sm:p-7 space-y-6">
+          {cfg.presets && (
+            <fieldset>
+              <legend className="text-[15px] font-bold text-zinc-900 dark:text-white mb-2">{cfg.presetLabel ?? "Preparing for"}</legend>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {cfg.presets.map((p) => (
+                  <button key={p.label} type="button" aria-pressed={preset === p.label} onClick={() => { setPreset(p.label); setLevel(p.level); }}
+                    className={`${btn} border text-left ${preset === p.label ? "bg-brand-orange/10 border-brand-orange text-brand-orange" : "border-zinc-300 dark:border-white/15"}`}>
+                    {p.label}<span className="block text-[11px] font-medium opacity-80">{p.desc}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <div>
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-[15px] font-bold text-zinc-900 dark:text-white">Topics</h2>
@@ -179,6 +197,17 @@ export default function QuizEngine({ quiz }: { quiz: QuizId }) {
               </div>
             ))}
           </div>
+          {cfg.recommend && (() => {
+            const weak = byCat.filter((b) => b.c / b.n < 0.7);
+            return (
+              <div className="mt-6 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-4">
+                <h3 className="text-[15px] font-bold text-zinc-900 dark:text-white">What to study next</h3>
+                {weak.length === 0
+                  ? <p className="mt-1 text-[14px] text-zinc-600 dark:text-zinc-400">You scored 70% or more in every topic you attempted. Try a harder level or the timed mode next.</p>
+                  : <ul className="mt-2 space-y-2 text-[14px] text-zinc-700 dark:text-zinc-300">{weak.map((b) => <li key={b.cat}><b>{b.cat}</b> ({b.c}/{b.n}): {cfg.recommend![b.cat] ?? "Review the explanations for this topic and retry the questions you missed."}</li>)}</ul>}
+              </div>
+            );
+          })()}
         </div>
         <div className={`${card} p-5 sm:p-7`}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -202,6 +231,7 @@ export default function QuizEngine({ quiz }: { quiz: QuizId }) {
           </ol>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={start} className={`${btn} bg-brand-orange text-white`}>Retake with new questions</button>
+            {c < items.length && <button type="button" onClick={() => retry(items.filter((_, i) => verdict(i) !== "correct"))} className={`${btn} border border-brand-orange text-brand-orange`}>Retry the {items.length - c} I missed</button>}
             <button type="button" onClick={() => setPhase("setup")} className={`${btn} border border-zinc-300 dark:border-white/15`}>Change settings</button>
           </div>
         </div>

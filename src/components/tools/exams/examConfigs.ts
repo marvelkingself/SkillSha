@@ -1,6 +1,6 @@
 import type { AnswerKey, ExamQuestion } from "./types";
 
-export type ExamId = "nimcet" | "cuet-mca" | "gate-da";
+export type ExamId = "nimcet" | "cuet-mca" | "gate-da" | "gate-cse" | "ltim";
 
 export type ExamConfig = {
   id: ExamId;
@@ -21,7 +21,7 @@ export type Response = number | number[] | string | null;
 export function scoreOne(examId: ExamId, q: ExamQuestion, key: AnswerKey, r: Response): { marks: number; verdict: "correct" | "incorrect" | "partial" | "skipped" } {
   const empty = r === null || (Array.isArray(r) && r.length === 0) || (typeof r === "string" && r.trim() === "");
   if (empty) return { marks: 0, verdict: "skipped" };
-  if (examId === "gate-da") {
+  if (examId === "gate-da" || examId === "gate-cse") {
     if (key.type === "mcq") return r === key.answer ? { marks: q.marks, verdict: "correct" } : { marks: -q.marks / 3, verdict: "incorrect" };
     if (key.type === "msq") {
       const a = [...(key.answer as number[])].sort().join(",");
@@ -32,6 +32,7 @@ export function scoreOne(examId: ExamId, q: ExamQuestion, key: AnswerKey, r: Res
     const [lo, hi] = key.answer as [number, number];
     return Number.isFinite(v) && v >= lo && v <= hi ? { marks: q.marks, verdict: "correct" } : { marks: 0, verdict: "incorrect" };
   }
+  if (examId === "ltim") return r === key.answer ? { marks: 1, verdict: "correct" } : { marks: 0, verdict: "incorrect" };
   // NIMCET / CUET practice configuration: +4 / −1
   return r === key.answer ? { marks: 4, verdict: "correct" } : { marks: -1, verdict: "incorrect" };
 }
@@ -108,6 +109,62 @@ export const EXAMS: Record<ExamId, ExamConfig> = {
     load: async () => {
       const [{ GATE_DA }, { fromGate }] = await Promise.all([import("./banks/gate-da"), import("./types")]);
       return fromGate(GATE_DA);
+    },
+  },
+  "gate-cse": {
+    id: "gate-cse",
+    name: "GATE CSE",
+    minutes: 180,
+    sections: [
+      { name: "General Aptitude", count: 10 },
+      { name: "Engineering Mathematics", count: 6 },
+      { name: "Discrete Mathematics", count: 6 },
+      { name: "Digital Logic", count: 5 },
+      { name: "Computer Organization and Architecture", count: 5 },
+      { name: "Programming and Data Structures", count: 6 },
+      { name: "Algorithms", count: 6 },
+      { name: "Theory of Computation", count: 5 },
+      { name: "Compiler Design", count: 4 },
+      { name: "Operating Systems", count: 5 },
+      { name: "Databases", count: 4 },
+      { name: "Computer Networks", count: 3 },
+    ],
+    variants: [
+      { label: "Quick mock – about 33 questions, 90 min", scale: 0.5, minutes: 90 },
+      { label: "Sprint – about 16 questions, 45 min", scale: 0.25, minutes: 45 },
+    ],
+    markingText: [
+      "65 questions, 100 marks: General Aptitude 15 marks (5 × 1 + 5 × 2) and Computer Science 85 marks (25 × 1 + 30 × 2), as in the GATE CS paper.",
+      "MCQ: wrong answer costs 1/3 mark (1-mark questions) or 2/3 mark (2-mark questions).",
+      "MSQ and NAT: no negative marking and no partial credit.",
+      "Deviation from the real exam: GATE does not split the paper into subject sections or fix a per-subject count – the per-subject counts here are a practice choice. Practice scoring only; it is not a GATE score.",
+    ],
+    shuffleWithinSection: false,
+    load: async () => {
+      const [{ GATE_CSE_A }, { GATE_CSE_B }, { fromGate }] = await Promise.all([import("./banks/gate-cse-a"), import("./banks/gate-cse-b"), import("./types")]);
+      return fromGate([...GATE_CSE_A, ...GATE_CSE_B]);
+    },
+  },
+  ltim: {
+    id: "ltim",
+    name: "LTIMindtree placement practice",
+    minutes: 60,
+    sections: [
+      { name: "Quantitative Aptitude", count: 15 },
+      { name: "Logical Reasoning", count: 15 },
+      { name: "Verbal Ability", count: 15 },
+      { name: "Technical Fundamentals", count: 15 },
+    ],
+    variants: [{ label: "Half test – 30 questions, 30 min", scale: 0.5, minutes: 30 }],
+    markingText: [
+      "60 questions in four sections of 15, drawn at random from a larger bank, in random order on every attempt.",
+      "+1 for a correct answer, no negative marking.",
+      "Independent practice test – not an official LTIMindtree assessment. The real hiring test's sections, timing and difficulty can differ and change between drives.",
+    ],
+    shuffleWithinSection: true,
+    load: async () => {
+      const [{ LTIM }, { fromMcq }] = await Promise.all([import("./banks/ltim"), import("./types")]);
+      return fromMcq(LTIM, 1);
     },
   },
 };
