@@ -129,6 +129,7 @@ function PortfolioShape({ shape }: { shape: string }) {
 function DigitalMarketingWhySection({ data }: { data: CourseData }) {
   const content = data.flagshipContent?.whyChooseList;
   if (!content) return null;
+  const ov: any = data.flagshipContent?.overrides || {};
 
   return (
     <section className="mt-16 mb-16 w-full max-w-5xl mx-auto px-4 md:px-0">
@@ -137,7 +138,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
           Why Choose Skillsha?
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-          Why Choose Skillsha's {data.title} Course with Gen AI?
+          {ov.whyTitle || `Why Choose Skillsha's ${data.title} Course with Gen AI?`}
         </h2>
         <p className="text-zinc-500 dark:text-zinc-400 mt-3 font-medium text-[15px] max-w-xl mx-auto leading-relaxed">
           Here is what makes Skillsha different in the crowded {data.title} course market.
@@ -150,7 +151,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
           <div>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
               <span className="material-symbols-outlined text-brand-orange">verified_user</span>
-              100% Placement Support—Proven Results Globally
+              {ov.placementHeading || "100% Placement Support—Proven Results Globally"}
             </h3>
             <ul className="space-y-4">
               {content.placement.map((item: string, idx: number) => (
@@ -162,7 +163,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
             </ul>
           </div>
           <div className="mt-8 pt-4 border-t border-zinc-100 dark:border-white/5 text-zinc-500 dark:text-zinc-400 text-xs italic font-medium leading-relaxed">
-            Last year, 94% of our graduates secured jobs within 60 days. That's not a promise—that's our track record.
+            {ov.placementFooter || "Last year, 94% of our graduates secured jobs within 60 days. That's not a promise—that's our track record."}
           </div>
         </div>
 
@@ -171,7 +172,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
           <div>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
               <span className="material-symbols-outlined text-brand-orange">bolt</span>
-              Gen AI Integration—Your Competitive Edge
+              {ov.aiHeading || "Gen AI Integration—Your Competitive Edge"}
             </h3>
             <ul className="space-y-4">
               {content.ai.map((item: string, idx: number) => (
@@ -183,7 +184,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
             </ul>
           </div>
           <div className="mt-8 pt-4 border-t border-zinc-100 dark:border-white/5 text-zinc-500 dark:text-zinc-400 text-xs italic font-medium leading-relaxed">
-            Every recruiter is looking for professionals who understand AI. Our {data.title} makes you exactly that professional.
+            {ov.aiFooter || `Every recruiter is looking for professionals who understand AI. Our ${data.title} makes you exactly that professional.`}
           </div>
         </div>
       </div>
@@ -193,10 +194,10 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
         <div className="text-center mb-10">
           <span className="text-xs uppercase tracking-widest text-brand-orange font-bold">Mentorship</span>
           <h3 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white mt-1 tracking-tight">
-            Expert Trainers with Global Industry Experience
+            {ov.trainerHeading || "Expert Trainers with Global Industry Experience"}
           </h3>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-md mx-auto leading-relaxed">
-            {data.title.toLowerCase().includes("data science")
+            {ov.trainerSubtext ? ov.trainerSubtext : data.title.toLowerCase().includes("data science")
               ? "Learn from active practitioners who build machine learning pipelines, design database structures, and develop predictive AI models."
               : data.title.toLowerCase().includes("devops")
               ? "Learn from active DevOps architects who manage Kubernetes clusters, design multi-region cloud infrastructure, and automate CI/CD pipelines."
@@ -412,11 +413,11 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
                             </p>
                           </div>
 
-                          <div className="pt-2 border-t border-zinc-100 dark:border-white/5">
+                          {trainer.quote && <div className="pt-2 border-t border-zinc-100 dark:border-white/5">
                             <p className="text-[10px] italic text-zinc-400 dark:text-zinc-500 font-sans leading-relaxed truncate">
                               &ldquo;{trainer.quote}&rdquo;
                             </p>
-                          </div>
+                          </div>}
                         </div>
                       </div>
                     );
@@ -498,11 +499,11 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
                     </p>
                   </div>
                   
-                  <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-white/5">
+                  {trainer.quote && <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-white/5">
                     <p className="text-[9.5px] italic text-zinc-400 dark:text-zinc-500 leading-snug line-clamp-2">
                       &ldquo;{trainer.quote}&rdquo;
                     </p>
-                  </div>
+                  </div>}
                 </div>
               </div>
             );
@@ -517,7 +518,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
             <span>Affordable Yet Premium Quality</span>
           </h3>
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold border border-emerald-500/25">
-            🔥 50% Early-Bird Discount Active
+            {ov.pricingBadge || "🔥 50% Early-Bird Discount Active"}
           </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -539,7 +540,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
           <span>{content.pricing[5]}</span>
           <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 not-italic flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            0% Interest EMI Available
+            {ov.pricingEmi || "0% Interest EMI Available"}
           </span>
         </div>
       </div>
@@ -550,6 +551,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
 function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
   const content = data.flagshipContent?.differences;
   if (!content || content.length < 4) return null;
+  const ov: any = data.flagshipContent?.overrides || {};
 
   const diff1 = content[0];
   const diff2 = content[1];
@@ -600,14 +602,24 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
                 <div className="w-2 h-2 rounded-full bg-green-400" />
               </div>
               <span className="text-[9px] text-zinc-400">
-                {data.title.toLowerCase().includes("data science")
+                {ov.widgetFlow ? "search_pipeline.txt" : data.title.toLowerCase().includes("data science")
                   ? "model_performance.json"
                   : data.title.toLowerCase().includes("devops")
                   ? "cluster_health.json"
                   : "funnel_metrics.json"}
               </span>
             </div>
-            {data.title.toLowerCase().includes("devops") ? (
+            {ov.widgetFlow ? (
+              <div className="space-y-2">
+                {ov.widgetFlow.map((step: string, i: number) => (
+                  <div key={i} className="flex items-center gap-2 text-[10px]">
+                    <span className="w-5 h-5 rounded-full bg-brand-orange/10 border border-brand-orange/20 text-brand-orange flex items-center justify-center font-bold shrink-0">{i + 1}</span>
+                    <span className="text-zinc-700 dark:text-zinc-300 font-semibold">{step}</span>
+                    {i < ov.widgetFlow.length - 1 && <span className="ml-auto text-zinc-400">↓</span>}
+                  </div>
+                ))}
+              </div>
+            ) : data.title.toLowerCase().includes("devops") ? (
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between text-[10px] text-zinc-400 mb-1">
@@ -699,7 +711,11 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
               </div>
             )}
             <div className="mt-4 flex flex-wrap gap-1">
-              {data.title.toLowerCase().includes("devops") ? (
+              {ov.widgetChips ? (
+                <>
+                  {ov.widgetChips.map((c: string, i: number) => <span key={i} className="px-1.5 py-0.5 rounded bg-brand-orange/10 border border-brand-orange/20 text-[8px] text-brand-orange">{c}</span>)}
+                </>
+              ) : data.title.toLowerCase().includes("devops") ? (
                 <>
                   <span className="px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-[8px] text-cyan-500">Kubernetes</span>
                   <span className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-white/5 border border-zinc-300 dark:border-white/10 text-[8px] text-zinc-400">Terraform</span>
@@ -744,14 +760,18 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
             <div className="flex items-center gap-1.5 mb-2 pb-1 border-b border-white/5">
               <div className="w-1.5 h-1.5 rounded-full bg-zinc-700" />
               <span className="text-zinc-500 text-[8px]">
-                {data.title.toLowerCase().includes("data science")
+                {ov.terminalFile ? ov.terminalFile : data.title.toLowerCase().includes("data science")
                   ? "train_model.py"
                   : data.title.toLowerCase().includes("devops")
                   ? "deploy_pipeline.yaml"
                   : "automation_script.py"}
               </span>
             </div>
-            {data.title.toLowerCase().includes("devops") ? (
+            {ov.terminalLines ? (
+              <div className="space-y-0.5">
+                {ov.terminalLines.map((l: string, i: number) => <div key={i}><span className="text-zinc-500">{i + 1}</span> {l}</div>)}
+              </div>
+            ) : data.title.toLowerCase().includes("devops") ? (
               <div className="space-y-0.5">
                 <div><span className="text-zinc-500">1</span> <span className="text-indigo-400">kubectl</span> apply -f k8s/prod/</div>
                 <div><span className="text-zinc-500">2</span> <span className="text-cyan-400">deployment.apps/api</span> configured</div>
@@ -775,7 +795,7 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
             )}
             <div className="text-[8px] text-zinc-500 mt-2 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              git commit verified
+              {ov.terminalFooter || "git commit verified"}
             </div>
           </div>
         </div>
@@ -815,7 +835,7 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
             <div>
               <h3 className="text-lg font-bold text-zinc-950 dark:text-white mb-4 flex items-center gap-2">
                 <span className="material-symbols-outlined text-brand-orange shrink-0">
-                  {data.title.toLowerCase().includes("data science")
+                  {ov.widgetFlow ? "travel_explore" : data.title.toLowerCase().includes("data science")
                     ? "analytics"
                     : data.title.toLowerCase().includes("devops")
                     ? "cloud_sync"
@@ -838,7 +858,7 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
           <div className="w-full md:w-56 bg-zinc-100 dark:bg-zinc-955/80 border border-zinc-200 dark:border-white/5 rounded-2xl p-4 self-center relative z-10 shrink-0 font-mono shadow-md">
             <div className="flex justify-between items-center mb-2 pb-1 border-b border-zinc-200 dark:border-white/5">
               <span className="text-[8px] text-zinc-400">
-                {data.title.toLowerCase().includes("data science")
+                {ov.trackerTitle ? ov.trackerTitle : data.title.toLowerCase().includes("data science")
                   ? "Model Training Tracker"
                   : data.title.toLowerCase().includes("devops")
                   ? "CI/CD & Cloud Tracker"
@@ -849,7 +869,24 @@ function DigitalMarketingDifferencesSection({ data }: { data: CourseData }) {
                 Active
               </span>
             </div>
-            {data.title.toLowerCase().includes("devops") ? (
+            {ov.trackerItems ? (
+              <>
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  {ov.trackerItems.slice(0, 2).map((t: any, i: number) => (
+                    <div key={i} className="bg-zinc-200/50 dark:bg-white/5 p-2 rounded-lg border border-zinc-300/40 dark:border-white/5">
+                      <span className="text-[7px] text-zinc-400 block">{t.label}</span>
+                      <span className="text-xs font-bold text-zinc-900 dark:text-white">{t.value}</span>
+                    </div>
+                  ))}
+                </div>
+                {ov.trackerItems[2] && (
+                  <div className="bg-emerald-500/10 border border-emerald-500/25 p-2 rounded-lg flex justify-between items-center">
+                    <span className="text-[8px] text-emerald-500 font-bold">{ov.trackerItems[2].label}</span>
+                    <span className="text-xs font-extrabold text-emerald-500">{ov.trackerItems[2].value}</span>
+                  </div>
+                )}
+              </>
+            ) : data.title.toLowerCase().includes("devops") ? (
               <>
                 <div className="grid grid-cols-2 gap-2 mb-3">
                   <div className="bg-zinc-200/50 dark:bg-white/5 p-2 rounded-lg border border-zinc-300/40 dark:border-white/5">
@@ -1106,6 +1143,7 @@ function DigitalMarketingToolsSection({ data }: { data: CourseData }) {
 function DigitalMarketingPlacementSection({ data }: { data: CourseData }) {
   const content = data.flagshipContent?.placement;
   if (!content) return null;
+  const ov: any = data.flagshipContent?.overrides || {};
 
   return (
     <section className="mt-16 mb-16 w-full max-w-5xl mx-auto px-4 md:px-0">
@@ -1114,7 +1152,7 @@ function DigitalMarketingPlacementSection({ data }: { data: CourseData }) {
           Placement Support
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
-          100% Placement Support—How Skillsha Helps You Land Jobs
+          {ov.placementTitle || "100% Placement Support—How Skillsha Helps You Land Jobs"}
         </h2>
       </div>
 
@@ -1158,9 +1196,9 @@ function DigitalMarketingPlacementSection({ data }: { data: CourseData }) {
           <div>
             <h3 className="text-md font-bold text-zinc-950 dark:text-white mb-6 flex items-center gap-2">
               <span className="material-symbols-outlined text-brand-orange">handshake</span>
-              Our Hiring Network
+              {ov.networkTitle || "Our Hiring Network"}
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 font-sans leading-relaxed">We are connected with:</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 font-sans leading-relaxed">{ov.networkIntro || "We are connected with:"}</p>
             <ul className="space-y-3">
               {(content.network || []).map((net: string, nIdx: number) => (
                 <li key={nIdx} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">
@@ -1313,8 +1351,9 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
   const cityInfo = CITIES_MULTIPLIERS[selectedCity] || CITIES_MULTIPLIERS["delhi"];
 
   // Safeguard baseMin and baseMax fallbacks
-  const baseMinVal = activeRole.baseMin || CAREER_ROLES[activeRoleIdx]?.baseMin || 5;
-  const baseMaxVal = activeRole.baseMax || CAREER_ROLES[activeRoleIdx]?.baseMax || 12;
+  const textMode = !!content.salaryText;
+  const baseMinVal = textMode ? (activeRole.baseMin || 0) : (activeRole.baseMin || CAREER_ROLES[activeRoleIdx]?.baseMin || 5);
+  const baseMaxVal = textMode ? (activeRole.baseMax || 0) : (activeRole.baseMax || CAREER_ROLES[activeRoleIdx]?.baseMax || 12);
 
   // Calculate dynamic salary based on multiplier
   const minSalary = (baseMinVal * cityInfo.mult).toFixed(1);
@@ -1322,7 +1361,7 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
   
   // Calculate percentage width for slider
   const leftPercent = Math.max(0, Math.min(100, (parseFloat(minSalary) / 25) * 100));
-  const widthPercent = Math.max(10, Math.min(100, ((parseFloat(maxSalary) - parseFloat(minSalary)) / 25) * 100));
+  const widthPercent = textMode && !baseMaxVal ? 0 : Math.max(10, Math.min(100, ((parseFloat(maxSalary) - parseFloat(minSalary)) / 25) * 100));
 
   // Role SVGs lookup
   const renderRoleIcon = (index: number, active: boolean) => {
@@ -1439,7 +1478,7 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
                           {role.title}
                         </h4>
                         <span className="text-[9.5px] text-zinc-400 block mt-0.5 font-sans">
-                          ₹{minS}L - ₹{maxS}L • {role.availability}
+                          {textMode ? (role as any).salary : `₹${minS}L - ₹${maxS}L`} • {role.availability}
                         </span>
                       </div>
                     </div>
@@ -1548,10 +1587,10 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
                 <div className="text-right shrink-0">
                   <span className="text-[8.5px] uppercase font-bold text-zinc-500 tracking-wider block">Estimated Package</span>
                   <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-brand-red to-rose-500 tracking-tight mt-0.5 block">
-                    ₹{minSalary}L - ₹{maxSalary}L
+                    {textMode ? (activeRole as any).salary : `₹${minSalary}L - ₹${maxSalary}L`}
                   </span>
                   <span className="text-[9px] text-zinc-500 font-sans block mt-0.5">
-                    Per Annum • {cityInfo.name} Index
+                    {textMode ? ((activeRole as any).salaryNote || "") : `Per Annum • ${cityInfo.name} Index`}
                   </span>
                 </div>
               </div>
@@ -1629,12 +1668,12 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
 
         {/* Roles list as stacked premium cards */}
         {rolesList.map((role, idx) => {
-          const rMinVal = role.baseMin || CAREER_ROLES[idx]?.baseMin || 5;
-          const rMaxVal = role.baseMax || CAREER_ROLES[idx]?.baseMax || 12;
+          const rMinVal = textMode ? (role.baseMin || 0) : (role.baseMin || CAREER_ROLES[idx]?.baseMin || 5);
+          const rMaxVal = textMode ? (role.baseMax || 0) : (role.baseMax || CAREER_ROLES[idx]?.baseMax || 12);
           const mSalaryMin = (rMinVal * cityInfo.mult).toFixed(1);
           const mSalaryMax = (rMaxVal * cityInfo.mult).toFixed(1);
           const mLeft = Math.max(0, Math.min(100, (parseFloat(mSalaryMin) / 25) * 100));
-          const mWidth = Math.max(10, Math.min(100, ((parseFloat(mSalaryMax) - parseFloat(mSalaryMin)) / 25) * 100));
+          const mWidth = textMode && !role.baseMax ? 0 : Math.max(10, Math.min(100, ((parseFloat(mSalaryMax) - parseFloat(mSalaryMin)) / 25) * 100));
 
           return (
             <div key={idx} className="relative group">
@@ -1683,11 +1722,11 @@ function DigitalMarketingCareerSection({ data }: { data: CourseData }) {
                     <div>
                       <span className="text-[8.5px] uppercase font-bold text-zinc-400 dark:text-zinc-500 block tracking-wider">Salary Range</span>
                       <span className="text-lg font-black text-brand-orange tracking-tight block">
-                        ₹{mSalaryMin}L - ₹{mSalaryMax}L
+                        {textMode ? (role as any).salary : `₹${mSalaryMin}L - ₹${mSalaryMax}L`}
                       </span>
                     </div>
                     <span className="text-[9.5px] text-zinc-450 dark:text-zinc-500 font-sans">
-                      Per Annum
+                      {textMode ? "" : "Per Annum"}
                     </span>
                   </div>
 
@@ -1860,6 +1899,7 @@ function DigitalMarketingStoriesSection({ data }: { data: CourseData }) {
 function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
   const content = data.flagshipContent?.pricingDetail;
   if (!content) return null;
+  const ov: any = data.flagshipContent?.overrides || {};
 
   const rows = content.rows || content.breakdown || [];
   const finalRow = rows[rows.length - 1];
@@ -1879,7 +1919,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
           {data.title} Course Pricing—Flexible Payment Options
         </h2>
         <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
-          Transparent, all-inclusive pricing with zero hidden costs, 50% early-bird discount, instant cashback, and zero-interest monthly EMI plans.
+          {ov.pricingSubtitle || "Transparent, all-inclusive pricing with zero hidden costs, 50% early-bird discount, instant cashback, and zero-interest monthly EMI plans."}
         </p>
       </div>
 
@@ -1893,7 +1933,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
           <div>
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Limited Batch Offer
+              {ov.offerTag || "Limited Batch Offer"}
             </div>
             <h3 className="text-md font-bold text-zinc-950 dark:text-white mb-4">Transparent Course Fee</h3>
             
@@ -1909,7 +1949,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
                     <div key={rIdx} className="mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-brand-orange/10 to-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">{row.cost}</span>
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">After discount & cashback</span>
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">{ov.finalRowNote || "After discount & cashback"}</span>
                       </div>
                       <span className="text-xl font-extrabold text-zinc-950 dark:text-white">{row.amount}</span>
                     </div>
@@ -1941,7 +1981,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
           </div>
 
           <div className="mt-5 text-[10px] text-zinc-400 dark:text-zinc-500 leading-relaxed font-sans border-t border-zinc-100 dark:border-white/5 pt-3">
-            Currency Reference (approximate): ₹{numericVal.toLocaleString('en-IN')} ≈ ${approxUSD} USD ≈ €{approxEUR} EUR. Flexible payment via UPI, Cards, Net Banking & 0% EMI.
+            {ov.currencyNote || <>Currency Reference (approximate): ₹{numericVal.toLocaleString('en-IN')} ≈ ${approxUSD} USD ≈ €{approxEUR} EUR. Flexible payment via UPI, Cards, Net Banking &amp; 0% EMI.</>}
           </div>
         </div>
 
@@ -1952,7 +1992,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <h3 className="text-md font-bold text-zinc-950 dark:text-white">Installment Plans</h3>
                 <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold border border-blue-500/20">
-                  0% Interest
+                  {ov.emiBadge || "0% Interest"}
                 </span>
               </div>
               <ul className="space-y-2.5">
@@ -1965,7 +2005,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
               </ul>
             </div>
             <div className="pt-4 border-t border-zinc-100 dark:border-white/5">
-              <h3 className="text-md font-bold text-zinc-950 dark:text-white mb-2">Corporate & Group Discounts</h3>
+              <h3 className="text-md font-bold text-zinc-950 dark:text-white mb-2">{ov.discountsTitle || "Corporate & Group Discounts"}</h3>
               <ul className="space-y-2">
                 {(content.discounts || []).map((disc: string, dIdx: number) => (
                   <li key={dIdx} className="text-xs text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed flex items-start gap-2">
@@ -1978,7 +2018,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
           </div>
 
           <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-white/5 text-[11px] text-zinc-500 font-medium">
-            💡 Zero credit card charges. Instant paperless EMI approval.
+            {ov.installmentsFooter || "💡 Zero credit card charges. Instant paperless EMI approval."}
           </div>
         </div>
 
@@ -2002,7 +2042,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
           </div>
 
           <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-white/5 text-[10.5px] text-zinc-400 leading-snug">
-            Includes LMS access, live campaign lab budgets, verified certificate & 100% placement support.
+            {ov.includesFooter || "Includes LMS access, live campaign lab budgets, verified certificate & 100% placement support."}
           </div>
         </div>
       </div>
@@ -2014,6 +2054,7 @@ function DigitalMarketingEnrollmentSection({ data }: { data: CourseData }) {
   const content = data.flagshipContent?.enrollment;
   const quickFacts = data.flagshipContent?.quickFacts;
   if (!content) return null;
+  const ov: any = data.flagshipContent?.overrides || {};
 
   return (
     <section className="mt-16 mb-16 w-full max-w-5xl mx-auto px-4 md:px-0">
@@ -2053,6 +2094,16 @@ function DigitalMarketingEnrollmentSection({ data }: { data: CourseData }) {
         <div className="col-span-1 space-y-6">
           <div className="p-6 rounded-3xl border border-zinc-200 dark:border-white/5 bg-white/60 dark:bg-zinc-900/10">
             <h3 className="text-md font-bold text-zinc-900 dark:text-white mb-4">What You Need to Get Started</h3>
+            {ov.needs ? (
+            <ul className="space-y-3 font-sans text-xs text-zinc-600 dark:text-zinc-400">
+              {ov.needs.map((n: any, i: number) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-brand-orange text-sm">{n.icon}</span>
+                  <span>{n.text}</span>
+                </li>
+              ))}
+            </ul>
+            ) : (
             <ul className="space-y-3 font-sans text-xs text-zinc-600 dark:text-zinc-400">
               <li className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-brand-orange text-sm">laptop_mac</span>
@@ -2071,6 +2122,7 @@ function DigitalMarketingEnrollmentSection({ data }: { data: CourseData }) {
                 <span>Your curiosity and commitment</span>
               </li>
             </ul>
+            )}
           </div>
 
           <div className="p-6 rounded-3xl border border-zinc-200 dark:border-white/5 bg-white/60 dark:bg-zinc-900/10">
@@ -2504,6 +2556,8 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
   const cashbackPrice = pricingDetail?.rows?.find((r: any) => /cashback|bonus/i.test(r.cost))?.amount;
   const netPrice = pricingDetail?.rows?.find((r: any) => /final|net|investment|your/i.test(r.cost))?.amount || (pricingDetail?.rows ? pricingDetail.rows[pricingDetail.rows.length - 1]?.amount : null);
   const emiText = pricingDetail?.installments?.[1]?.split(':')?.[1]?.split('(')?.[0]?.trim() || pricingDetail?.installments?.[0]?.split(':')?.[1]?.split('(')?.[0]?.trim() || "₹2,750/mo";
+  // Optional per-course copy overrides (flagshipContent.overrides). Missing fields keep the default text.
+  const ov: any = data.flagshipContent?.overrides || {};
 
   return (
     <>
@@ -2520,13 +2574,19 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] mt-[14px] mb-4">
+              {ov.h1 && <h1 className="sr-only">{ov.h1}</h1>}
+              {(() => {
+                const HeadingTag = (ov.h1 ? "div" : "h1") as any;
+                return (
+              <HeadingTag aria-hidden={ov.h1 ? true : undefined} className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] mt-[14px] mb-4">
                 Professional <br />
                 <span className="text-gradient typewriter-cursor">
                   {typewriterText || "\u00A0"}
                 </span>{" "}
                 {city && <span className="text-zinc-900 dark:text-white block sm:inline">in {city}</span>}
-              </h1>
+              </HeadingTag>
+                );
+              })()}
 
               {data.flagshipContent?.heroSubtext ? (
                 <div className="text-zinc-600 dark:text-zinc-400 text-[14px] md:text-[15px] leading-relaxed mb-6 max-w-xl font-sans whitespace-pre-line">
@@ -2544,11 +2604,11 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold tracking-wide uppercase shadow-sm">
                       <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                      50% Flat Early-Bird Discount
+                      {ov.offerBadge || "50% Flat Early-Bird Discount"}
                     </div>
                     <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                       <span className="material-symbols-outlined text-[14px]">savings</span>
-                      Limited Batch Seats
+                      {ov.offerNote || "Limited Batch Seats"}
                     </span>
                   </div>
 
@@ -2561,7 +2621,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                         {regularPrice}
                       </span>
                     )}
-                    {netPrice && (
+                    {netPrice && !ov.hideNetBadge && (
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 dark:bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/25">
                         ✨ Net {netPrice} with Cashback
                       </span>
@@ -2571,7 +2631,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                   <div className="mt-2.5 pt-2.5 border-t border-zinc-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11.5px] sm:text-xs text-zinc-600 dark:text-zinc-300 font-medium font-sans">
                     <div className="flex items-center gap-1.5">
                       <span className="material-symbols-outlined text-brand-orange text-[16px]">credit_card</span>
-                      <span>0% Interest EMI from <strong className="text-zinc-900 dark:text-white font-bold">{emiText}</strong></span>
+                      {ov.heroEmiLine ? <span>{ov.heroEmiLine}</span> : <span>0% Interest EMI from <strong className="text-zinc-900 dark:text-white font-bold">{emiText}</strong></span>}
                     </div>
                     {cashbackPrice && (
                       <div className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
@@ -2635,7 +2695,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
               {pricingDetail && (
                 <div className="mt-3 flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 self-center lg:self-start font-medium">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>100% Transparent Fee • No Hidden Registration Charges • 7-Day Money-Back Guarantee</span>
+                  <span>{ov.heroTrust || "100% Transparent Fee • No Hidden Registration Charges • 7-Day Money-Back Guarantee"}</span>
                 </div>
               )}
 
@@ -2925,7 +2985,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="font-bold text-zinc-900 dark:text-white text-[13px] truncate">Online</span>
+                  <span className="font-bold text-zinc-900 dark:text-white text-[13px] truncate">{ov.modeLabel || "Online"}</span>
                 </div>
               </div>
 
@@ -2933,7 +2993,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
 
             <div className={`grid ${pricingDetail && offerPrice ? 'grid-cols-3' : 'grid-cols-2'} border-b border-zinc-200 dark:border-zinc-800/80`}>
               <div className="p-4 border-r border-zinc-200 dark:border-zinc-800/80 flex flex-col gap-1.5 items-start justify-center">
-                <span className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-extrabold">Live Sessions</span>
+                <span className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-extrabold">{ov.sessionsLabel || "Live Sessions"}</span>
                 <div className="flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 shrink-0 overflow-visible" xmlns="http://www.w3.org/2000/svg">
                     <path d="M19 6C20.5 7.5 21 9.5 21 12C21 14.5 20.5 16.5 19 18" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" className="animate-pulse"/>
@@ -2975,7 +3035,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
 
               {pricingDetail && offerPrice && (
                 <div className="p-4 flex flex-col gap-1.5 items-start justify-center">
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-extrabold">Fee (50% Off)</span>
+                  <span className="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-extrabold">{ov.feeLabel || "Fee (50% Off)"}</span>
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 text-[13px] truncate">{offerPrice}</span>
                     {regularPrice && (
@@ -2999,7 +3059,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                     </linearGradient>
                   </defs>
                 </svg>
-                <span className="font-bold text-[14px] text-zinc-900 dark:text-white relative z-10">Placement Support</span>
+                <span className="font-bold text-[14px] text-zinc-900 dark:text-white relative z-10">{ov.supportLabel || "Placement Support"}</span>
               </div>
             </div>
           </div>
@@ -3064,7 +3124,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="font-bold text-zinc-900 dark:text-white text-[16px] truncate">Online</span>
+                  <span className="font-bold text-zinc-900 dark:text-white text-[16px] truncate">{ov.modeLabel || "Online"}</span>
                 </div>
               </div>
 
@@ -3145,7 +3205,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="font-bold text-[14px] text-zinc-900 dark:text-white relative z-10">Placement Support</span>
+                  <span className="font-bold text-[14px] text-zinc-900 dark:text-white relative z-10">{ov.supportLabel || "Placement Support"}</span>
                 </div>
               </div>
 
@@ -3290,8 +3350,8 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       <svg className="w-3.5 h-3.5 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{data.duration} Duration</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">Intense live lectures + practical builder labs.</p>
+                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{ov.highlights?.[0]?.title || `${data.duration} Duration`}</p>
+                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">{ov.highlights?.[0]?.desc || "Intense live lectures + practical builder labs."}</p>
                     </div>
                   </div>
 
@@ -3300,8 +3360,8 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       <svg className="w-3.5 h-3.5 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{data.projects} Production-Grade Projects</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">Deploy autonomous multi-agent software at scale.</p>
+                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{ov.highlights?.[1]?.title || `${data.projects} Production-Grade Projects`}</p>
+                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">{ov.highlights?.[1]?.desc || "Deploy autonomous multi-agent software at scale."}</p>
                     </div>
                   </div>
 
@@ -3310,8 +3370,8 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       <svg className="w-3.5 h-3.5 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">1:1 Mentorship Reviews</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">Direct feedback from leading industry AI experts.</p>
+                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{ov.highlights?.[2]?.title || "1:1 Mentorship Reviews"}</p>
+                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">{ov.highlights?.[2]?.desc || "Direct feedback from leading industry AI experts."}</p>
                     </div>
                   </div>
 
@@ -3320,8 +3380,8 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                       <svg className="w-3.5 h-3.5 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138z" /></svg>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">100% Placement Support</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">Mock interviews, resume profiling, & direct hiring access.</p>
+                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{ov.highlights?.[3]?.title || "100% Placement Support"}</p>
+                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-normal">{ov.highlights?.[3]?.desc || "Mock interviews, resume profiling, & direct hiring access."}</p>
                     </div>
                   </div>
                 </div>
@@ -3352,7 +3412,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
         {data.flagshipContent && <DigitalMarketingToolsSection data={data} />}
 
         {/* Portfolio Projects Section */}
-        <PortfolioProjectsSection />
+        <PortfolioProjectsSection steps={ov.pathwaySteps} />
 
         {/* Featured Projects Section */}
         {data.portfolioProjects && data.portfolioProjects.length > 0 && (
@@ -3569,7 +3629,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                           <span className="text-brand-orange">SkillSha</span>
                         </div>
                         <div className="text-[7px] text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mt-0.5">
-                          Credential Verification
+                          {ov.certLabel || "Credential Verification"}
                         </div>
                       </div>
 
@@ -3610,7 +3670,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
                         </div>
                         
                         <p className="text-[8px] text-zinc-400 dark:text-zinc-500 italic max-w-[220px] mx-auto leading-relaxed">
-                          Demonstrating practical proficiency across projects, labs, and campaign builds.
+                          {ov.certLine || "Demonstrating practical proficiency across projects, labs, and campaign builds."}
                         </p>
                       </div>
 

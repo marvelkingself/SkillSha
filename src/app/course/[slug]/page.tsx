@@ -222,6 +222,40 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       };
     }
 
+    // SEO Course in Noida with Gen AI (content doc v1.0, 10 Dec 2026)
+    if (slug === "seo-course-with-gen-ai-in-noida") {
+      const title = "SEO Course in Noida with Gen AI & Paid Internship | SkillSha";
+      const description = "Learn SEO, AI search (AEO/GEO) and Gen AI workflows in a 3–4 month SkillSha course in Noida with projects, paid internship and placement assistance.";
+      return {
+        title: { absolute: title },
+        description,
+        keywords: "SEO course in Noida, SEO training in Noida, SEO course with Gen AI, best SEO course in Noida, SEO course with placement, SEO course with internship, SEO course fees in Noida, SEO course syllabus, SEO course duration, SEO course for beginners, technical SEO course, local SEO course Noida, AI SEO course, SEO certification course Noida, SEO training institute near me",
+        alternates: { canonical: "https://skillsha.com/course/seo-course-with-gen-ai-in-noida" },
+        robots: {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 }
+        },
+        other: { "author": "SkillSha", "publisher": "SkillSha", "theme-color": "#0F172A" },
+        openGraph: {
+          type: "website",
+          siteName: "SkillSha",
+          title,
+          description,
+          url: "https://skillsha.com/course/seo-course-with-gen-ai-in-noida",
+          images: [{ url: "https://skillsha.com/files/logo-icon.png", width: 512, height: 512, alt: "SkillSha logo" }],
+          locale: "en_IN"
+        },
+        // Logo is the only verified image (512x512). Switch to summary_large_image once a 1200x630 course image exists.
+        twitter: {
+          card: "summary",
+          title,
+          description: "SEO, AI search (AEO/GEO) and Gen AI workflows in a 3–4 month course in Noida, with paid internship and placement assistance.",
+          images: [{ url: "https://skillsha.com/files/logo-icon.png", alt: "SkillSha logo" }]
+        }
+      };
+    }
+
     // Performance Marketing Course in Noida
     if (slug === "performance-marketing-course-in-noida") {
       const title = "Performance Marketing Course in Noida with Internship | SkillSha";
@@ -635,7 +669,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
   const isNoidaFlagship = slug === "digital-marketing-course-in-noida-with-gen-ai";
   const isDMFlagship = slug === "digital-marketing-course-with-gen-ai" || slug === "digital-marketing-course";
   const isPerformanceMarketing = slug === "performance-marketing-course-in-noida";
-  const isOtherFlagship = !isNoidaFlagship && !isDMFlagship && !isPerformanceMarketing && !!data.flagshipContent;
+  const isSeoNoida = slug === "seo-course-with-gen-ai-in-noida";
+  const isOtherFlagship = !isNoidaFlagship && !isDMFlagship && !isPerformanceMarketing && !isSeoNoida && !!data.flagshipContent;
 
   const dynamicCourseSchema = isOtherFlagship ? {
     "@context": "https://schema.org",
@@ -961,6 +996,14 @@ export default async function CourseDetailPage({ params }: PageProps) {
             }}
           />
         </>
+      )}
+
+      {/* SEO Course in Noida with Gen AI schema (no FAQPage, per content doc) */}
+      {isSeoNoida && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://skillsha.com/#organization","name":"SkillSha","alternateName":"SkillSha – IT Training & Placement Institute","url":"https://skillsha.com","logo":{"@type":"ImageObject","@id":"https://skillsha.com/#logo","url":"https://skillsha.com/files/logo-icon.png","width":512,"height":512},"email":"info@skillsha.com","telephone":"+91-7303082191","address":{"@type":"PostalAddress","streetAddress":"D-34, Sector-2","addressLocality":"Noida","addressRegion":"Uttar Pradesh","postalCode":"201301","addressCountry":"IN"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+91-7303082191","email":"info@skillsha.com","areaServed":"IN","availableLanguage":["en","hi"]}]},{"@type":"WebSite","@id":"https://skillsha.com/#website","url":"https://skillsha.com","name":"SkillSha","publisher":{"@id":"https://skillsha.com/#organization"},"inLanguage":"en-IN"},{"@type":"BreadcrumbList","@id":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsha.com/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://skillsha.com/courses"},{"@type":"ListItem","position":3,"name":"SEO Course in Noida with Gen AI","item":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida"}]},{"@type":"WebPage","@id":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida#webpage","url":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida","name":"SEO Course in Noida with Gen AI & Paid Internship | SkillSha","description":"Learn SEO, AI search (AEO/GEO) and Gen AI workflows in a 3–4 month SkillSha course in Noida with projects, paid internship and placement assistance.","isPartOf":{"@id":"https://skillsha.com/#website"},"about":{"@type":"Thing","name":"Search engine optimization"},"mainEntity":{"@id":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida#course"},"publisher":{"@id":"https://skillsha.com/#organization"},"breadcrumb":{"@id":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida#breadcrumb"},"author":{"@type":"Person","name":"Zara Khan"},"inLanguage":"en-IN","datePublished":"2026-12-10","dateModified":"2026-12-10","lastReviewed":"2026-12-10"},{"@type":"Course","@id":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida#course","name":"SEO Course in Noida with Gen AI","description":"A 3–4 month practical SEO course covering keyword research, on-page and technical SEO, link building, local SEO, AI-search optimization (AEO/GEO), Gen AI-assisted workflows, analytics and reporting, followed by a paid internship on real-world projects after course completion. Taught in Hindi and English.","url":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida","provider":{"@id":"https://skillsha.com/#organization"},"inLanguage":["en","hi"],"educationalLevel":"Beginner to Intermediate","coursePrerequisites":"No prior SEO experience required. Basic computer and internet skills and a Google account are recommended.","teaches":["Keyword research and search intent analysis","On-page SEO and people-first content optimization","Technical SEO audits","Link building and off-page SEO","Local SEO and Google Business Profile","AI search optimization (AEO/GEO)","SEO analytics and reporting with Search Console and GA4"],"educationalCredentialAwarded":"SkillSha Certificate of Completion","hasCourseInstance":{"@type":"CourseInstance","courseMode":["Online","Onsite","Blended"],"instructor":{"@type":"Person","name":"Ibaad","jobTitle":"Performance Marketing Specialist"},"location":{"@type":"Place","name":"SkillSha Learning Center","address":{"@type":"PostalAddress","streetAddress":"D-34, Sector-2","addressLocality":"Noida","addressRegion":"Uttar Pradesh","postalCode":"201301","addressCountry":"IN"}}},"offers":{"@type":"Offer","price":"15500","priceCurrency":"INR","category":"Paid","priceValidUntil":"2026-12-31","url":"https://skillsha.com/course/seo-course-with-gen-ai-in-noida"}}]}) }}
+        />
       )}
 
       {/* 3. Performance Marketing Course in Noida Schemas */}

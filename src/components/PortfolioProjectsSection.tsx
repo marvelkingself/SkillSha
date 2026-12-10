@@ -9,6 +9,8 @@ export interface PortfolioProjectsSectionProps {
   subtitle?: string;
   badge?: string;
   className?: string;
+  /** Optional per-course step text overrides, matched by index. */
+  steps?: { fullTitle?: string; description?: string }[];
 }
 
 interface MilestoneItem {
@@ -23,7 +25,7 @@ interface MilestoneItem {
   icon: React.ReactNode;
 }
 
-const MILESTONES: MilestoneItem[] = [
+const BASE_MILESTONES: MilestoneItem[] = [
   {
     id: 1,
     labelLine1: "Live",
@@ -158,7 +160,9 @@ export default function PortfolioProjectsSection({
   subtitle = "We don’t just provide live classes — we follow a structured, career-focused learning roadmap designed to make students job-ready. From fundamental concepts and hands-on learning to real-world projects, portfolio building, resume preparation, mock interviews, and job preparation, every step is designed to build practical, industry-relevant skills. With continuous mentor support and the right learning path, students gain the skills, confidence, and experience needed to become job-ready and make their journey toward employment easier.",
   badge = "CAREER PATHWAY",
   className = "",
+  steps,
 }: PortfolioProjectsSectionProps) {
+  const MILESTONES = BASE_MILESTONES.map((m, i) => ({ ...m, ...(steps?.[i] || {}) }));
   const containerRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
 

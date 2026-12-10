@@ -48,12 +48,14 @@ export interface CourseData {
 }
 
 import { CITIES_LIST } from "@/data/cities";
+import { SEO_NOIDA_COURSE } from "@/data/seo-noida-course";
 
 export const COURSE_SLUG_MAP: Record<string, string> = {
   "full-stack-development": "full-stack-development-course-with-gen-ai",
   "digital-marketing-with-gen-ai": "digital-marketing-course-with-gen-ai",
   "digital-marketing-noida": "digital-marketing-course-in-noida-with-gen-ai",
   "performance-marketing-noida": "performance-marketing-course-in-noida",
+  "seo-noida": "seo-course-with-gen-ai-in-noida",
   "digital-marketing": "digital-marketing-course-standard-with-gen-ai",
   "data-science-ai": "data-science-course-with-gen-ai",
   "ai-healthcare-doctor": "ai-healthcare-doctor-course-with-gen-ai",
@@ -71,6 +73,9 @@ export function getCourseSlugById(id: string, city?: string): string {
     }
     if (id === "performance-marketing-noida") {
       return "performance-marketing-course-in-noida";
+    }
+    if (id === "seo-noida") {
+      return "seo-course-with-gen-ai-in-noida";
     }
     if (base.endsWith("-standard-with-gen-ai")) {
       return base.replace("-standard-with-gen-ai", `-standard-in-${city}-with-gen-ai`);
@@ -111,6 +116,7 @@ export function getCourseIdBySlug(slug: string): string | undefined {
 }
 
 export const COURSES_DATA: Record<string, CourseData> = {
+  "seo-noida": SEO_NOIDA_COURSE,
   "data-analytics-with-gen-ai": {
     title: "Data Analytics with Gen AI",
     certificateTitle: "Data Analytics with Gen AI",
