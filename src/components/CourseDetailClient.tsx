@@ -278,11 +278,16 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
                 </div>
               );
             })
-          ) : (
+          ) : (() => {
+            // Courses featuring Ibaad show every trainer in the same compact card (matching Hema and Akshay).
+            const uniformCards = content.trainers.some((t: any) => t.name.includes("Ibaad"));
+            const dominantTrainer = uniformCards ? null : (content.trainers.find((t: any) => t.name.includes("Shad")) || content.trainers[0]);
+            const supporting = uniformCards ? content.trainers : content.trainers.filter((t: any) => t.name !== dominantTrainer.name);
+            return (
             <>
               {/* Primary Dominant Trainer */}
-              {(() => {
-                const shad = content.trainers.find((t: any) => t.name.includes("Shad")) || content.trainers[0];
+              {dominantTrainer && (() => {
+                const shad = dominantTrainer;
                 const shadImg = shad?.img || (shad && shad.name.includes("Shadab") ? "/files/shadab-hussain.jpg" : shad && shad.name.includes("Shad") ? "/files/shad.png" : "");
                 return (
                   <div className="col-span-7 bg-white dark:bg-[#0c0c0c]/80 border border-zinc-200/80 dark:border-white/5 rounded-3xl overflow-hidden hover:border-brand-orange/30 transition-all duration-300 flex flex-row group h-[420px] shadow-sm">
@@ -344,10 +349,8 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
               })()}
 
               {/* Secondary supporting column of trainers */}
-              <div className="col-span-5 flex flex-col gap-6">
+              <div className={uniformCards ? "col-span-12 grid grid-cols-3 gap-6" : "col-span-5 flex flex-col gap-6"}>
                 {(() => {
-                  const dominantTrainer = content.trainers.find((t: any) => t.name.includes("Shad")) || content.trainers[0];
-                  const supporting = content.trainers.filter((t: any) => t.name !== dominantTrainer.name);
                   return supporting.map((trainer: any, idx: number) => {
                     const img = trainer.name.includes("Hema") ? "" : (trainer.img || (
                       trainer.name.includes("Suaib")
@@ -421,7 +424,8 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
                 })()}
               </div>
             </>
-          )}
+            );
+          })()}
         </div>
 
         {/* Mobile Swipeable Slider (iOS-style app experience) */}

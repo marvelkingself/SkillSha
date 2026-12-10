@@ -974,7 +974,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           "Personalization at scale using AI"
         ],
         trainers: [
-          { name: "Mr. Shad", title: "Performance Marketing Specialist", bullets: ["Experience: 12+ years in SEM and conversion optimization", "Specialization: Google Ads, paid search, ROI optimization", "Global Work: Managed campaigns across USA, UK, Germany, India, and Southeast Asia", "Companies: Has worked with 50+ brands globally, from startups to enterprises", "Expertise: Performance marketing that delivers measurable results"], quote: "Shad breaks down complex bidding strategies into actionable steps" },
+          { name: "Mr. Ibaad", "img": "", exp: "12+ Yrs Exp", title: "Performance Marketing Specialist", bullets: ["Experience: 12+ years in SEM and conversion optimization", "Specialization: Google Ads, paid search, ROI optimization", "Global Work: Managed campaigns across USA, UK, Germany, India, and Southeast Asia", "Companies: Has worked with 50+ brands globally, from startups to enterprises", "Expertise: Performance marketing that delivers measurable results"], quote: "Ibaad breaks down complex bidding strategies into actionable steps" },
           { name: "Mr. Akshay Mishra", "img": "", title: "Social Media & Brand Strategy Expert", bullets: ["Experience: 10+ years in social media marketing and brand building", "Specialization: Content strategy, community building, viral marketing", "Global Work: Managed international campaigns for lifestyle and tech brands", "Companies: Built social presence for brands across multiple continents", "Expertise: Creating engaged communities and brand visibility at scale"], quote: "Mr. Akshay's real-world examples are incredibly practical" },
           { name: "Ms. Hema", "img": "", title: "Email & Marketing Automation Expert", bullets: ["Experience: 6+ years in email marketing and marketing automation", "Specialization: Email funnels, customer lifecycle marketing, automation", "Global Work: Expert with international marketing automation platforms", "Companies: Helped businesses automate customer engagement globally", "Expertise: Building scalable marketing systems with automation"], quote: "Hema teaches conversion psychology through email" }
         ],
@@ -1448,7 +1448,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           "AI predictive modeling for performance marketing budgets"
         ],
         trainers: [
-          { name: "Mr. Shad", title: "Performance Marketing Expert", bullets: ["12+ years in digital marketing", "Specialization: SEM (Search Engine Marketing) and conversion rate optimization", "Background: Worked with 50+ brands ranging from startups to Fortune 500 companies", "Key strength: He'll teach you how to make every rupee of ad spend count"], quote: "Shad explains complex bidding strategies in simple terms" },
+          { name: "Mr. Ibaad", "img": "", exp: "12+ Yrs Exp", title: "Performance Marketing Expert", bullets: ["12+ years in digital marketing", "Specialization: SEM (Search Engine Marketing) and conversion rate optimization", "Background: Worked with 50+ brands ranging from startups to Fortune 500 companies", "Key strength: He'll teach you how to make every rupee of ad spend count"], quote: "Ibaad explains complex bidding strategies in simple terms" },
           { name: "Mr. Akshay Mishra", "img": "", title: "Social Media & Brand Strategy Specialist", bullets: ["10+ years in social media marketing and brand building", "Specialization: Creating viral campaigns and building engaged communities", "Background: Has managed social media for lifestyle, tech, and e-commerce brands", "Key strength: Practical tactics that actually build brand presence on social platforms"], quote: "Mr. Akshay's case studies made everything click for me" },
           { name: "Ms. Hema", "img": "", title: "Email & Marketing Automation Expert", bullets: ["6+ years in email marketing and marketing automation", "Specialization: Building email funnels that convert and marketing automation workflows", "Background: Expert in platforms like Mailchimp, ActiveCampaign, HubSpot", "Key strength: Shows you how to nurture leads into paying customers"], quote: "Hema's email sequences taught me conversion psychology" }
         ],
@@ -2966,7 +2966,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
     title: "Performance Marketing Course in Noida with Internship",
     certificateTitle: "Performance Marketing with Internship",
     typewriter: ["Performance Marketing", "Google & Meta Ads", "Conversion Tracking & GTM", "Media Buying & ROAS", "Smart Bidding & CRO"],
-    description: "Learn to plan, run, track and improve paid campaigns that are judged by results, not impressions. Master paid search, paid social, GTM tracking, conversion analytics, and campaign scaling under Mr. Shad with an included internship in Noida.",
+    description: "Learn to plan, run, track and improve paid campaigns that are judged by results, not impressions. Master paid search, paid social, GTM tracking, conversion analytics, and campaign scaling under Mr. Ibaad with an included internship in Noida.",
     duration: "24 Weeks",
     salary: "₹ 8.5 LPA",
     liveSessions: "45+ hrs",
@@ -3209,7 +3209,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       }
     ],
     flagshipContent: {
-      heroSubtext: "Are you looking to build a high-income career in paid media, media buying, and conversion tracking? Skillsha's Performance Marketing Course in Noida gives you hands-on experience running live paid campaigns on Google and Meta Ads with real budgets, conversion analytics, and an included internship.\n\nNoida and NCR are home to hundreds of high-growth startups, D2C brands, and marketing agencies searching for talent that understands ROAS, GTM, and CAC over vanity impressions. Learn practical performance marketing from Mr. Shad and graduate with a verified campaign portfolio.\n\nSpecial Offer: 50% Discount (₹15,500 instead of ₹31,000) + ₹2,000 Cashback + 0% Interest EMI Available in Noida",
+      heroSubtext: "Are you looking to build a high-income career in paid media, media buying, and conversion tracking? Skillsha's Performance Marketing Course in Noida gives you hands-on experience running live paid campaigns on Google and Meta Ads with real budgets, conversion analytics, and an included internship.\n\nNoida and NCR are home to hundreds of high-growth startups, D2C brands, and marketing agencies searching for talent that understands ROAS, GTM, and CAC over vanity impressions. Learn practical performance marketing from Mr. Ibaad and graduate with a verified campaign portfolio.\n\nSpecial Offer: 50% Discount (₹15,500 instead of ₹31,000) + ₹2,000 Cashback + 0% Interest EMI Available in Noida",
       whyChooseList: {
         placement: [
           "Direct referrals to 500+ agencies, D2C brands, and startups across Noida & NCR",
@@ -3226,7 +3226,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         ],
         trainers: [
           {
-            name: "Mr. Shad",
+            name: "Mr. Ibaad",
             title: "SEM & Conversion Rate Optimization Specialist",
             bullets: [
               "12+ years experience in digital marketing, paid search, and conversion optimization",
@@ -3234,9 +3234,9 @@ export const COURSES_DATA: Record<string, CourseData> = {
               "Managed ₹10Cr+ in ad spend across 50+ clients from startups to enterprise brands",
               "Key strength: Breaks down complex bidding strategies and ROAS equations into actionable steps"
             ],
-            quote: "Shad explains complex bidding strategies and ROAS equations in plain Hindi and English.",
+            quote: "Ibaad explains complex bidding strategies and ROAS equations in plain Hindi and English.",
             exp: "12+ Yrs Exp",
-            img: "/files/shad.png"
+            img: ""
           },
           {
             name: "Mr. Akshay Mishra",
@@ -3437,7 +3437,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         ],
         includes: [
           "24 weeks (6 months) of structured performance marketing training",
-          "Interactive live classes with Mr. Shad and experienced media buyers",
+          "Interactive live classes with Mr. Ibaad and experienced media buyers",
           "Live campaign labs managing real search and social ad budgets",
           "Full 6-week performance marketing internship in Milestone 10",
           "Hands-on Google Tag Manager, GA4, and Meta Pixel implementation",
@@ -3461,7 +3461,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           name: "Kavita S. (Delhi)",
           before: "Fresh graduate without technical marketing background",
           after: "SEM Executive at Sector 62 Digital Agency earning ₹4.0 Lakh/year",
-          body: "Mr. Shad's sessions on Google Search Ads and Smart Bidding made everything clear. We practiced keyword intent and negative lists on real accounts. Having a verified Looker Studio dashboard set me apart from other freshers.",
+          body: "Mr. Ibaad's sessions on Google Search Ads and Smart Bidding made everything clear. We practiced keyword intent and negative lists on real accounts. Having a verified Looker Studio dashboard set me apart from other freshers.",
           result: "Landed first job within 30 days of internship completion"
         },
         {
@@ -3487,7 +3487,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Internship: Included 6-week hands-on performance capstone",
         "Placement: 100% placement support with 94% placement rate",
         "Certification: Skillsha Performance Marketing Verified Certificate",
-        "Lead Trainer: Mr. Shad (SEM & CRO Expert, 12+ Yrs Experience)",
+        "Lead Trainer: Mr. Ibaad (SEM & CRO Expert, 12+ Yrs Experience)",
         "Location: D-34, Sector 2, Noida, UP (near Sector 16 Metro)"
       ],
       disclaimer: "Disclaimer: Results vary based on individual effort, prior background, and market conditions. While we maintain a 94% placement track record and provide 100% placement support, employment and exact salaries are not guaranteed. Course outcomes depend on active cohort participation and portfolio completion."

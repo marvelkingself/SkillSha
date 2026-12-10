@@ -225,7 +225,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // Performance Marketing Course in Noida
     if (slug === "performance-marketing-course-in-noida") {
       const title = "Performance Marketing Course in Noida with Internship | SkillSha";
-      const description = "Master performance marketing in Noida with Mr. Shad. Learn Google Ads, Meta Ads, GTM tracking, GA4, CRO, and Looker Studio. 24-week course with real ad budgets, live internship, and 100% placement support in NCR.";
+      const description = "Master performance marketing in Noida with Mr. Ibaad. Learn Google Ads, Meta Ads, GTM tracking, GA4, CRO, and Looker Studio. 24-week course with real ad budgets, live internship, and 100% placement support in NCR.";
       const keywords = "performance marketing course in noida, google ads course noida, meta ads training noida, performance marketing institute noida, sem course noida, conversion tracking gtm course noida, media buyer training noida, performance marketing internship noida, SkillSha Noida";
 
       return {
@@ -261,7 +261,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           type: "website",
           siteName: "SkillSha",
           title,
-          description: "Master performance marketing in Noida with Mr. Shad. Real ad budgets, Google & Meta Ads, GTM tracking, Looker Studio, and included internship.",
+          description: "Master performance marketing in Noida with Mr. Ibaad. Real ad budgets, Google & Meta Ads, GTM tracking, Looker Studio, and included internship.",
           url: "https://skillsha.com/course/performance-marketing-course-in-noida",
           images: [
             {
@@ -770,7 +770,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     "instructor": [
                       {
                         "@type": "Person",
-                        "name": "Mr. Shad",
+                        "name": "Mr. Ibaad",
                         "jobTitle": "Performance Marketing Specialist"
                       },
                       {
@@ -905,7 +905,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     "instructor": [
                       {
                         "@type": "Person",
-                        "name": "Mr. Shad",
+                        "name": "Mr. Ibaad",
                         "jobTitle": "Performance Marketing Specialist"
                       },
                       {
@@ -1054,7 +1054,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     "@type": "Course",
                     "@id": "https://skillsha.com/course/performance-marketing-course-in-noida#course",
                     "name": "Performance Marketing Course in Noida with Internship",
-                    "description": "Learn to plan, run, track and improve paid campaigns that are judged by results, not impressions. Master paid search, paid social, GTM tracking, conversion analytics, and campaign scaling under Mr. Shad with an included internship.",
+                    "description": "Learn to plan, run, track and improve paid campaigns that are judged by results, not impressions. Master paid search, paid social, GTM tracking, conversion analytics, and campaign scaling under Mr. Ibaad with an included internship.",
                     "provider": {
                       "@id": "https://skillsha.com/#organization"
                     },
@@ -1081,9 +1081,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                         "instructor": [
                           {
                             "@type": "Person",
-                            "name": "Mr. Shad",
-                            "jobTitle": "SEM & Conversion Rate Optimization Specialist",
-                            "image": "https://skillsha.com/files/shad.png"
+                            "name": "Mr. Ibaad",
+                            "jobTitle": "SEM & Conversion Rate Optimization Specialist"
                           }
                         ]
                       }
