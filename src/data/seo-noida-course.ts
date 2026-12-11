@@ -11,7 +11,7 @@ export const SEO_NOIDA_COURSE: CourseData = {
   duration: "3–4 Months",
   salary: "₹1.0–4.2 LPA",
   liveSessions: "Hindi & English",
-  projects: "5 (3 featured capstones)",
+  projects: "5 Projects",
   milestoneWord: "8",
   milestones: [
     {
@@ -162,9 +162,9 @@ export const SEO_NOIDA_COURSE: CourseData = {
       hideNetBadge: true,
       heroEmiLine: "Pay by cash, card or EMI",
       heroTrust: "Taught in Hindi & English · Online, offline and hybrid · Paid internship after course completion",
-      modeLabel: "Online · Offline · Hybrid",
+      modeLabel: "Online / Offline",
       sessionsLabel: "Language",
-      supportLabel: "Placement Assistance + Paid Internship",
+      supportLabel: "Placement + Internship",
       whyTitle: "Why Choose SkillSha's SEO Course in Noida?",
       placementHeading: "Placement Assistance, Not Promises",
       placementFooter: "Placement assistance is support, not a job guarantee. Your results depend on your skills, portfolio, effort and the job market.",

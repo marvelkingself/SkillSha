@@ -3131,7 +3131,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
               <div className="w-px h-8 bg-zinc-200 dark:bg-white/10 shrink-0"></div>
 
               <div className="flex flex-col gap-1 items-center px-4">
-                <span className="text-[10px] md:text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-bold">Live Sessions</span>
+                <span className="text-[10px] md:text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-bold">{ov.sessionsLabel || "Live Sessions"}</span>
                 <div className="flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 shrink-0 overflow-visible" xmlns="http://www.w3.org/2000/svg">
                     <path d="M19 6C20.5 7.5 21 9.5 21 12C21 14.5 20.5 16.5 19 18" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" className="animate-pulse"/>
