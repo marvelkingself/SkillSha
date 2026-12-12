@@ -54,7 +54,7 @@ const dirTools: DirTool[] = [
 ];
 
 const POPULAR = ["cgpa-calculator", "attendance-calculator", "cgpa-to-percentage-calculator", "sql-online-compiler", "gate-cse-mock-test", "salary-hike-calculator", "tools-ats-resume-checker", "number-to-words"];
-const RECENT = ["ibps-so-it-officer-mock-test", "attendance-calculator", "cgpa-to-percentage-calculator", "cgpa-calculator", "srm-cgpa-to-percentage", "aktu-cgpa-to-percentage-calculator", "jntuh-sgpa-calculator", "ltimindtree-placement-practice-test"];
+const RECENT = ["tcs-digital-in-hand-salary", "vignan-university-cgpa-calculator", "sppu-grace-marks-calculator", "diploma-to-btech-lateral-percentage", "srm-attendance-calculator", "ibps-so-it-officer-mock-test", "attendance-calculator", "cgpa-to-percentage-calculator", "cgpa-calculator", "srm-cgpa-to-percentage", "aktu-cgpa-to-percentage-calculator", "jntuh-sgpa-calculator"];
 
 export default function ToolHubPage() {
   const jsonLd = {

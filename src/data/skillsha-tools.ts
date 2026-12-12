@@ -614,6 +614,51 @@ export const SKILLSHA_TOOLS: SkillshaTool[] = [
     icon: "school",
     accent: "text-amber-600",
   },
+  {
+    slug: "tcs-digital-in-hand-salary",
+    title: "TCS Digital Salary: Your Monthly In-hand",
+    short: "TCS Digital In-hand Salary",
+    description: "Estimate TCS Digital monthly in-hand from CTC with editable components, state PT and old vs new tax regime.",
+    category: "Career Tools",
+    icon: "payments",
+    accent: "text-green-600",
+  },
+  {
+    slug: "vignan-university-cgpa-calculator",
+    title: "Vignan University CGPA Calculator With Vignan University Grade Points",
+    short: "Vignan University CGPA Calculator",
+    description: "Semester-wise SGPA and CGPA for Vignan (VFSTR) students with grade-wise summary and manual grade points.",
+    category: "University Calculators",
+    icon: "school",
+    accent: "text-indigo-600",
+  },
+  {
+    slug: "sppu-grace-marks-calculator",
+    title: "SPPU Grace Marks Calculator",
+    short: "SPPU Grace Marks Calculator",
+    description: "Estimate SPPU grace eligibility, shortage and pass status per subject, with a manual mode for your official rule.",
+    category: "Student Tools",
+    icon: "add_task",
+    accent: "text-rose-600",
+  },
+  {
+    slug: "diploma-to-btech-lateral-percentage",
+    title: "Diploma Percentage Calculator: For B.Tech Lateral Entry",
+    short: "Diploma Percentage Calculator",
+    description: "Semester-wise and aggregate diploma percentage with a lateral entry threshold check.",
+    category: "Student Tools",
+    icon: "percent",
+    accent: "text-amber-600",
+  },
+  {
+    slug: "srm-attendance-calculator",
+    title: "SRM Attendance Calculator: Stay Above 75%",
+    short: "SRM Attendance Calculator",
+    description: "SRM attendance percentage, classes you can miss or must attend, and projections � with a custom target.",
+    category: "Student Tools",
+    icon: "event_available",
+    accent: "text-cyan-600",
+  },
 ];
 
 /** Directory sections shown on /tool (one section per tool). */
@@ -699,6 +744,12 @@ export const TOOL_SUBGROUPS: Record<string, string> = {
   "srm-cgpa-to-percentage": "CGPA to Percentage Calculators",
   "aktu-cgpa-to-percentage-calculator": "CGPA to Percentage Calculators",
   "jntuh-sgpa-calculator": "GPA and SGPA Calculators",
+  // Batch 7
+  "tcs-digital-in-hand-salary": "Salary and Number Converters",
+  "vignan-university-cgpa-calculator": "University CGPA Calculators",
+  "sppu-grace-marks-calculator": "Marks & Passing Calculators",
+  "diploma-to-btech-lateral-percentage": "Marks & Passing Calculators",
+  "srm-attendance-calculator": "Attendance Calculators",
 };
 export const toolUrl = (slug: string) => `${TOOL_BASE}/${slug}`;
 

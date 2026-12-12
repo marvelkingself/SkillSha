@@ -12,6 +12,7 @@ const SCALES: Record<string, { label: string; max: number; grades: G[] }> = {
   "10-o": { label: "10-point (O, A+, A, B+, B, C, P, F)", max: 10, grades: [{ g: "O", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8 }, { g: "B+", p: 7 }, { g: "B", p: 6 }, { g: "C", p: 5 }, { g: "P", p: 4 }, { g: "F", p: 0 }] },
   "10-s": { label: "10-point (S, A, B, C, D, E, F)", max: 10, grades: [{ g: "S", p: 10 }, { g: "A", p: 9 }, { g: "B", p: 8 }, { g: "C", p: 7 }, { g: "D", p: 6 }, { g: "E", p: 5 }, { g: "F", p: 0 }] },
   "4": { label: "4-point (A to F)", max: 4, grades: [{ g: "A", p: 4 }, { g: "A-", p: 3.7 }, { g: "B+", p: 3.3 }, { g: "B", p: 3 }, { g: "B-", p: 2.7 }, { g: "C+", p: 2.3 }, { g: "C", p: 2 }, { g: "D", p: 1 }, { g: "F", p: 0 }] },
+  "vignan-r22": { label: "Vignan (VFSTR) R22 – as reported", max: 10, grades: [{ g: "O", p: 10 }, { g: "S", p: 9 }, { g: "A", p: 8 }, { g: "B", p: 7 }, { g: "C", p: 6 }, { g: "D", p: 5 }, { g: "P", p: 4 }, { g: "F", p: 0 }] },
   "jntuh-r22": { label: "JNTUH R22", max: 10, grades: [{ g: "O", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8 }, { g: "B+", p: 7 }, { g: "B", p: 6 }, { g: "C", p: 5 }, { g: "F", p: 0 }, { g: "Ab", p: 0 }] },
 };
 
@@ -25,9 +26,9 @@ const sem = (n = 4, grade = ""): Sem => ({ id: uid++, subs: Array.from({ length:
  * Multi-semester SGPA / CGPA calculator (credit-weighted).
  * preset="jntuh-r22" locks the R22 grade map and shows the (disclosed) R22 percentage rule.
  */
-export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" }) {
+export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" | "vignan-r22" }) {
   const locked = preset === "jntuh-r22";
-  const [scaleId, setScaleId] = useState(locked ? "jntuh-r22" : "10-o");
+  const [scaleId, setScaleId] = useState(locked ? "jntuh-r22" : preset === "vignan-r22" ? "vignan-r22" : "10-o");
   const [mode, setMode] = useState<"grade" | "points">(locked ? "grade" : "grade");
   const [customGrades, setCustomGrades] = useState("A=5, B=4, C=3, D=2, E=1, F=0");
   const [customMax, setCustomMax] = useState("5");
@@ -76,10 +77,11 @@ export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" }) {
     return { per, tc, tw, cgpa: tc ? tw / tc : NaN, errors };
   }, [sems, grades, mode, max]);
 
+  const gradeCounts = useMemo(() => { const m = new Map<string, number>(); sems.forEach((s) => s.subs.forEach((r) => { if (r.grade && r.credits.trim()) m.set(r.grade, (m.get(r.grade) ?? 0) + 1); })); return grades.filter((g) => m.has(g.g)).map((g) => [g.g, m.get(g.g)!] as [string, number]); }, [sems, grades]);
   const pct = locked && Number.isFinite(calc.cgpa) ? Math.max(0, r2((calc.cgpa - 0.5) * 10)) : null;
   const summary = calc.per.map((p, i) => `Sem ${i + 1}: SGPA ${Number.isFinite(p.sgpa) ? r2(p.sgpa).toFixed(2) : "–"} (${p.c} credits)`).join("; ") + `. CGPA ${Number.isFinite(calc.cgpa) ? r2(calc.cgpa).toFixed(2) : "–"} over ${calc.tc} credits.` + (pct !== null ? ` Percentage (reported R22 rule, unverified): ${pct}%.` : "") + " – Skillsha";
   const copy = async () => { try { await navigator.clipboard.writeText(summary); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {} };
-  const reset = () => { setSems([sem()]); setScaleId(locked ? "jntuh-r22" : "10-o"); setMode("grade"); };
+  const reset = () => { setSems([sem()]); setScaleId(locked ? "jntuh-r22" : preset === "vignan-r22" ? "vignan-r22" : "10-o"); setMode("grade"); };
 
   return (
     <div className="max-w-5xl mx-auto grid gap-5 lg:grid-cols-[1fr_300px]">
@@ -88,7 +90,7 @@ export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" }) {
           <div className={`${card} p-4 sm:p-5 flex flex-wrap gap-3 items-end`}>
             <label className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300">Grading scale
               <select className={`${cell} mt-1.5`} value={scaleId} onChange={(e) => setScaleId(e.target.value)}>
-                {["10-o", "10-s", "4"].map((k) => <option key={k} value={k}>{SCALES[k].label}</option>)}
+                {(preset === "vignan-r22" ? ["vignan-r22"] : ["10-o", "10-s", "4"]).map((k) => <option key={k} value={k}>{SCALES[k].label}</option>)}
                 <option value="custom">Custom scale…</option>
               </select>
             </label>
@@ -97,6 +99,7 @@ export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" }) {
                 <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)} className={`${btn} border ${mode === k ? "bg-brand-orange text-white border-brand-orange" : "border-zinc-300 dark:border-white/15"}`}>{l}</button>
               ))}
             </div>
+            {(scaleId === "custom" || (preset === "vignan-r22" && mode === "points")) && <p role="note" className="w-full text-[12.5px] rounded-xl p-3 bg-amber-500/10 text-amber-800 dark:text-amber-300">You are using {scaleId === "custom" ? "a custom grading scale" : "manual grade points"}. Results follow the values you enter and are not based on an official {preset === "vignan-r22" ? "Vignan" : "university"} grade table.</p>}
             {scaleId === "custom" && (
               <div className="w-full grid gap-3 sm:grid-cols-[1fr_120px]">
                 <label className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300">Grades (letter=points, comma separated)
@@ -162,6 +165,10 @@ export default function MultiSemCgpa({ preset }: { preset?: "jntuh-r22" }) {
           ))}
         </ul>
         {calc.errors.length > 0 && <ul role="alert" className="mt-3 space-y-1 text-[12px] font-semibold text-red-600">{calc.errors.slice(0, 4).map((e) => <li key={e}>{e}</li>)}</ul>}
+        {mode === "grade" && gradeCounts.length > 0 && (
+          <div className="mt-4"><div className="text-[12px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Grade-wise summary</div>
+            <div className="flex flex-wrap gap-1.5">{gradeCounts.map(([g, c]) => <span key={g} className="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-white/10 text-[12px] font-bold">{g} × {c}</span>)}</div></div>
+        )}
         <details className="mt-4 text-[12px] text-zinc-600 dark:text-zinc-400">
           <summary className="cursor-pointer font-bold text-zinc-800 dark:text-zinc-200">Breakdown</summary>
           <p className="mt-2 font-mono">SGPA = Σ(credits × grade point) ÷ Σ credits</p>
