@@ -659,6 +659,51 @@ export const SKILLSHA_TOOLS: SkillshaTool[] = [
     icon: "event_available",
     accent: "text-cyan-600",
   },
+  {
+    slug: "sppu-passing-marks-calculator",
+    title: "SPPU In-Sem and End-Sem Passing Marks Calculator",
+    short: "SPPU Passing Marks Calculator",
+    description: "Check SPPU In-Sem, End-Sem and aggregate passing per subject and see the End-Sem marks you need.",
+    category: "University Calculators",
+    icon: "fact_check",
+    accent: "text-rose-600",
+  },
+  {
+    slug: "mit-wpu-cgpa-calculator",
+    title: "MIT-WPU CGPA Calculator With MIT-WPU Grade Points",
+    short: "MIT-WPU CGPA Calculator",
+    description: "Semester-wise SGPA and CGPA with MIT-WPU letter grade points and a manual grade-point mode.",
+    category: "University Calculators",
+    icon: "school",
+    accent: "text-indigo-600",
+  },
+  {
+    slug: "rtu-sgpa-calculator",
+    title: "RTU SGPA Calculator With RTU Grade Points",
+    short: "RTU SGPA Calculator",
+    description: "Calculate RTU SGPA and CGPA from credits and RTU letter grades, with custom grade points.",
+    category: "University Calculators",
+    icon: "calculate",
+    accent: "text-orange-600",
+  },
+  {
+    slug: "makaut-dgpa-to-percentage-calculator",
+    title: "MAKAUT DGPA to Percentage Calculator",
+    short: "MAKAUT DGPA to Percentage",
+    description: "Convert MAKAUT (WBUT) DGPA or YGPA to percentage using the published conversion, with a custom formula mode.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-teal-600",
+  },
+  {
+    slug: "sppu-sgpa-calculator",
+    title: "SPPU SGPA Calculator With SPPU Grade Points",
+    short: "SPPU SGPA Calculator",
+    description: "SPPU SGPA and CGPA from subject credits and SPPU grade points, with manual grade points.",
+    category: "University Calculators",
+    icon: "grade",
+    accent: "text-purple-600",
+  },
 ];
 
 /** Directory sections shown on /tool (one section per tool). */
@@ -750,6 +795,12 @@ export const TOOL_SUBGROUPS: Record<string, string> = {
   "sppu-grace-marks-calculator": "Marks & Passing Calculators",
   "diploma-to-btech-lateral-percentage": "Marks & Passing Calculators",
   "srm-attendance-calculator": "Attendance Calculators",
+  // Batch 8
+  "sppu-passing-marks-calculator": "Marks & Passing Calculators",
+  "mit-wpu-cgpa-calculator": "University CGPA Calculators",
+  "rtu-sgpa-calculator": "GPA and SGPA Calculators",
+  "makaut-dgpa-to-percentage-calculator": "CGPA to Percentage Calculators",
+  "sppu-sgpa-calculator": "GPA and SGPA Calculators",
 };
 export const toolUrl = (slug: string) => `${TOOL_BASE}/${slug}`;
 

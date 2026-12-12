@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <ToolPageShell slug={SLUG} title={TITLE} badge="Vignan's (VFSTR) · Guntur" description={DESC}
       intro={<p><b>Vignan University CGPA = Σ(course credits × grade points) ÷ Σ credits across all semesters; SGPA is the same calculation for one semester.</b> Choose your grade for each course – O = 10, S = 9, A = 8, B = 7, C = 6, D = 5, P = 4, F = 0 as reported for the R22 regulations – and the calculator shows SGPA per semester, overall CGPA and total credits. If your grade sheet uses different points, switch to grade points or a custom scale.</p>}
-      tool={<MultiSemCgpa preset="vignan-r22" />}
+      tool={<MultiSemCgpa preset="vignan-r22" uniName="Vignan" />}
       faqs={[
         { q: "How is SGPA calculated at Vignan University?", a: "Multiply each course's credits by the grade point you earned, add these products, and divide by the total credits of the semester. Example: 4 credits with S (9) and 3 credits with A (8) give (36 + 24) ÷ 7 = 8.57." },
         { q: "How is CGPA calculated at Vignan University?", a: "CGPA is the credit-weighted average of grade points over all courses in all semesters completed: total credit points ÷ total credits. It is not the simple average of SGPAs unless every semester has equal credits." },
