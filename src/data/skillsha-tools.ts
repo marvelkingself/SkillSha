@@ -551,6 +551,69 @@ export const SKILLSHA_TOOLS: SkillshaTool[] = [
     icon: "calendar_month",
     accent: "text-green-700",
   },
+  {
+    slug: "ibps-so-it-officer-mock-test",
+    title: "IBPS SO IT Officer Mock Test: Professional Knowledge Practice",
+    short: "IBPS SO IT Officer Mock Test",
+    description: "Original professional knowledge questions on DBMS, OS, networks, DSA and security – timed or untimed, with difficulty levels and explanations.",
+    category: "Practice & Learning",
+    icon: "quiz",
+    accent: "text-sky-600",
+  },
+  {
+    slug: "attendance-calculator",
+    title: "Attendance Calculator: How Many Classes Can You Miss?",
+    short: "Attendance Calculator",
+    description: "See how many classes you can miss or must attend to stay at 75% or any target, with shortage and what-if projections.",
+    category: "Student Tools",
+    icon: "event_available",
+    accent: "text-emerald-600",
+  },
+  {
+    slug: "cgpa-to-percentage-calculator",
+    title: "CGPA to Percentage: Convert With the Rule Your Institution Uses",
+    short: "CGPA to Percentage Converter",
+    description: "Convert CGPA with your university's own rule or a custom formula, and compare methods side by side.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-violet-600",
+  },
+  {
+    slug: "cgpa-calculator",
+    title: "CGPA Calculator: Work Out Your Score From Grades and Credits",
+    short: "CGPA Calculator",
+    description: "Multi-semester SGPA and credit-weighted CGPA from grades and credits, with 10-point, 4-point and custom scales.",
+    category: "Student Tools",
+    icon: "calculate",
+    accent: "text-blue-600",
+  },
+  {
+    slug: "srm-cgpa-to-percentage",
+    title: "SRM CGPA to Percentage Calculator",
+    short: "SRM CGPA to Percentage",
+    description: "Convert SRMIST CGPA to percentage by regulation, with official source links and disclosed limitations.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-cyan-600",
+  },
+  {
+    slug: "aktu-cgpa-to-percentage-calculator",
+    title: "AKTU CGPA to Percentage Calculator",
+    short: "AKTU CGPA to Percentage",
+    description: "Official AKTU 2018-19 ordinance rule (CGPA − 0.75) × 10 with worked example, grade table and divisions.",
+    category: "University Calculators",
+    icon: "percent",
+    accent: "text-rose-600",
+  },
+  {
+    slug: "jntuh-sgpa-calculator",
+    title: "JNTUH SGPA Calculator: R22 SGPA, CGPA and Percentage",
+    short: "JNTUH R22 SGPA Calculator",
+    description: "JNTU Hyderabad R22 SGPA and CGPA from subject grades and credits, with the reported R22 percentage rule.",
+    category: "University Calculators",
+    icon: "school",
+    accent: "text-amber-600",
+  },
 ];
 
 /** Directory sections shown on /tool (one section per tool). */
@@ -628,5 +691,25 @@ export const TOOL_SUBGROUPS: Record<string, string> = {
   // Placement Preparation
   "mit-manipal-placement-eligibility": "Placement Preparation",
   "ltimindtree-placement-practice-test": "Placement Preparation",
+  // Batch 6
+  "ibps-so-it-officer-mock-test": "Exam Practice Tests",
+  "attendance-calculator": "Attendance Calculators",
+  "cgpa-to-percentage-calculator": "CGPA to Percentage Calculators",
+  "cgpa-calculator": "GPA and SGPA Calculators",
+  "srm-cgpa-to-percentage": "CGPA to Percentage Calculators",
+  "aktu-cgpa-to-percentage-calculator": "CGPA to Percentage Calculators",
+  "jntuh-sgpa-calculator": "GPA and SGPA Calculators",
 };
 export const toolUrl = (slug: string) => `${TOOL_BASE}/${slug}`;
+
+/** Top-level directory sections. Each section groups one or more registry sub-groups. */
+export const TOOL_SECTIONS: { name: string; groups: string[]; related: string[] }[] = [
+  { name: "University Calculators", groups: ["University CGPA Calculators", "GPA and SGPA Calculators", "CGPA to Percentage Calculators", "Internal Marks Calculators", "Marks & Passing Calculators"], related: ["Attendance Calculators", "Placement Preparation"] },
+  { name: "Attendance Calculators", groups: ["Attendance Calculators"], related: ["University Calculators"] },
+  { name: "Exam Practice & Mock Tests", groups: ["Exam Practice Tests", "GATE Preparation Tools", "Computer, AI and Accounting Quizzes"], related: ["Placement Preparation", "Coding & Developer Tools"] },
+  { name: "Placement Preparation", groups: ["Placement Preparation"], related: ["Career Tools", "Exam Practice & Mock Tests"] },
+  { name: "Salary & Money Calculators", groups: ["Salary and Number Converters", "Salary Tools"], related: ["Career Tools"] },
+  { name: "Coding & Developer Tools", groups: ["Engineering and Technical Tools", "Developer Utilities"], related: ["Exam Practice & Mock Tests", "Productivity Tools"] },
+  { name: "Career Tools", groups: ["Career & Verification Tools", "AI Career Tools"], related: ["Placement Preparation", "Salary & Money Calculators"] },
+  { name: "Productivity Tools", groups: ["Productivity Utilities"], related: ["Coding & Developer Tools"] },
+];

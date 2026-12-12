@@ -52,7 +52,12 @@ export function sppu2019(c: number) {
   };
 }
 
-export type ConverterKey = "sppu" | "dbatu" | "ktu" | "vtu" | "gtu" | "aktu" | "ipu" | "klu" | "mjpru" | "mu" | "du";
+export type ConverterKey = "sppu" | "dbatu" | "ktu" | "vtu" | "gtu" | "aktu" | "ipu" | "klu" | "mjpru" | "mu" | "du" | "srm" | "jntuh";
+
+export const INSTITUTION_NAMES: Record<ConverterKey, string> = {
+  sppu: "SPPU (Pune University)", dbatu: "DBATU", ktu: "KTU (Kerala)", vtu: "VTU", gtu: "GTU", aktu: "AKTU", ipu: "GGSIPU (IP University)",
+  klu: "KL University", mjpru: "MJPRU", mu: "University of Mumbai", du: "University of Delhi", srm: "SRMIST (SRM)", jntuh: "JNTUH",
+};
 
 export const CONVERSIONS: Record<ConverterKey, ConversionScheme[]> = {
   sppu: [
@@ -77,8 +82,14 @@ export const CONVERSIONS: Record<ConverterKey, ConversionScheme[]> = {
     { id: "gtu-official", label: "GTU rule – (CGPA − 0.5) × 10 (all programmes)", formula: "(CGPA − 0.5) × 10", source: "GTU academic circular on CPI/CGPA-to-percentage equivalence (ref. GTU/Academic/2013/4903)", verified: true, convert: minusThenTimes(0.5, 10) },
   ],
   aktu: [
-    { id: "aktu-075", label: "CBCS ordinance – (CGPA − 0.75) × 10", formula: "(CGPA − 0.75) × 10", source: "Widely cited AKTU ordinance rule – not confirmed from an official AKTU document", verified: false, convert: minusThenTimes(0.75, 10) },
-    { id: "aktu-x10", label: "Direct multiplier – CGPA × 10", formula: "CGPA × 10", source: "Printed on some AKTU grade cards – check yours", verified: false, convert: multiply(10) },
+    { id: "aktu-075", label: "B.Tech Ordinance 2018-19 (AICTE model curriculum) – (CGPA − 0.75) × 10", formula: "(CGPA − 0.75) × 10", source: "AKTU B.Tech Ordinance effective from session 2018-19, Clause 15 (illustration: (8.66 − 0.75) × 10 = 79.1%)", verified: true, convert: minusThenTimes(0.75, 10) },
+    { id: "aktu-x10", label: "Direct multiplier – CGPA × 10 (only if printed on your grade card)", formula: "CGPA × 10", source: "Not found in the 2018-19 ordinance – use only if your own grade card or a later AKTU notice states it", verified: false, convert: multiply(10) },
+  ],
+  srm: [
+    { id: "srm-2007", label: "UG 2007 regulations onwards – CGPA × 10", formula: "CGPA × 10", source: "Commonly cited for SRMIST regulations from 2007 onwards. SRMIST publishes a separate conversion document for each regulation – confirm yours on the official page", verified: false, convert: multiply(10) },
+  ],
+  jntuh: [
+    { id: "jntuh-r22", label: "R22 B.Tech – (CGPA − 0.5) × 10", formula: "(CGPA − 0.5) × 10", source: "Reported for JNTUH R22 academic regulations – the official clause was not verified by Skillsha; confirm with your college or the R22 regulation book", verified: false, convert: minusThenTimes(0.5, 10) },
   ],
   ipu: [
     { id: "ipu-x10", label: "Ordinance 11 – CGPA × 10", formula: "CGPA × 10", source: "GGSIPU Ordinance 11 (as reported by secondary sources)", verified: false, convert: multiply(10) },

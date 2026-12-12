@@ -27,7 +27,7 @@ const isAnswered = (r: Response) => !(r === null || (Array.isArray(r) && r.lengt
 export default function MockTestEngine({ exam }: { exam: ExamId }) {
   const cfg = EXAMS[exam];
   const isGate = exam === "gate-da" || exam === "gate-cse";
-  const per1 = exam === "ltim" ? 1 : 4;
+  const per1 = exam === "ltim" || exam === "ibps-so-it" ? 1 : 4;
   const saveKey = `skillsha-mock-${exam}`;
   const [saved, setSaved] = useState<null | { at: number; n: number }>(null);
   const [phase, setPhase] = useState<"setup" | "loading" | "test" | "result">("setup");
@@ -44,6 +44,8 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filter, setFilter] = useState<"all" | "correct" | "incorrect" | "skipped">("all");
   const [loadError, setLoadError] = useState("");
+  const [diff, setDiff] = useState<"all" | "easy" | "medium" | "hard">("all");
+  const [untimed, setUntimed] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
   const full = cfg.sections.reduce((s, x) => s + x.count, 0);
@@ -63,7 +65,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
       const { questions, keys } = await cfg.load();
       const picked: Item[] = [];
       for (const s of plan.sections) {
-        let idx = questions.map((q, i) => (q.category === s.name ? i : -1)).filter((i) => i >= 0);
+        let idx = questions.map((q, i) => (q.category === s.name && (diff === "all" || q.difficulty === diff) ? i : -1)).filter((i) => i >= 0);
         idx = cfg.shuffleWithinSection ? shuffle(idx) : shuffle(idx).sort((a, b) => questions[a].marks - questions[b].marks);
         idx.slice(0, s.count).forEach((i) => {
           const q = questions[i];
@@ -86,14 +88,15 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
   };
 
   const submit = useCallback(() => {
-    setTaken(Math.min(Math.round((Date.now() - startedAt) / 1000), plan.minutes * 60));
+    const secs = Math.round((Date.now() - startedAt) / 1000);
+    setTaken(untimed ? secs : Math.min(secs, plan.minutes * 60));
     try { localStorage.removeItem(saveKey); } catch {}
     setSaved(null);
     setConfirm(false);
     setFilter("all");
     setPhase("result");
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [startedAt, plan.minutes, saveKey]);
+  }, [startedAt, plan.minutes, saveKey, untimed]);
 
   // Auto-save the attempt so a refresh or accidental close does not lose answers.
   useEffect(() => {
@@ -104,13 +107,13 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
   }, [saveKey]);
   useEffect(() => {
     if (phase !== "test") return;
-    try { localStorage.setItem(saveKey, JSON.stringify({ variant, items, resp, marked, visited, cur, left, total: plan.minutes * 60, at: Date.now() })); } catch {}
-  }, [phase, variant, items, resp, marked, visited, cur, left, plan.minutes, saveKey]);
+    try { localStorage.setItem(saveKey, JSON.stringify({ variant, untimed, items, resp, marked, visited, cur, left, total: plan.minutes * 60, at: Date.now() })); } catch {}
+  }, [phase, variant, untimed, items, resp, marked, visited, cur, left, plan.minutes, saveKey]);
   const resume = () => {
     try {
       const s = JSON.parse(localStorage.getItem(saveKey) || "null");
       if (!s) return;
-      setVariant(s.variant); setItems(s.items); setResp(s.resp); setMarked(s.marked); setVisited(s.visited); setCur(s.cur); setLeft(s.left);
+      setVariant(s.variant); setUntimed(!!s.untimed); setItems(s.items); setResp(s.resp); setMarked(s.marked); setVisited(s.visited); setCur(s.cur); setLeft(s.left);
       setStartedAt(Date.now() - (s.total - s.left) * 1000);
       setPhase("test");
     } catch { setSaved(null); }
@@ -118,10 +121,11 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
 
   useEffect(() => {
     if (phase !== "test") return;
+    if (untimed) return;
     const id = setInterval(() => setLeft((l) => l - 1), 1000);
     return () => clearInterval(id);
-  }, [phase]);
-  useEffect(() => { if (phase === "test" && left <= 0) submit(); }, [left, phase, submit]);
+  }, [phase, untimed]);
+  useEffect(() => { if (phase === "test" && !untimed && left <= 0) submit(); }, [left, phase, submit, untimed]);
   useEffect(() => {
     if (phase !== "test") return;
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); };
@@ -178,6 +182,33 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
             </div>
           </fieldset>
         )}
+        {(cfg.difficultyFilter || cfg.allowUntimed) && (
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {cfg.difficultyFilter && (
+              <fieldset>
+                <legend className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300 mb-2">Difficulty</legend>
+                <div className="flex flex-wrap gap-2">
+                  {(["all", "easy", "medium", "hard"] as const).map((d) => (
+                    <button key={d} type="button" aria-pressed={diff === d} onClick={() => setDiff(d)}
+                      className={`${btn} border capitalize ${diff === d ? "bg-brand-orange text-white border-brand-orange" : "border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-300 hover:border-brand-orange/50"}`}>{d === "all" ? "Mixed" : d}</button>
+                  ))}
+                </div>
+                {diff !== "all" && <p className="mt-2 text-[12px] text-zinc-500">Single-difficulty tests use every matching question up to each section&apos;s count, so a section may have fewer questions.</p>}
+              </fieldset>
+            )}
+            {cfg.allowUntimed && (
+              <fieldset>
+                <legend className="text-[13px] font-bold text-zinc-700 dark:text-zinc-300 mb-2">Mode</legend>
+                <div className="flex flex-wrap gap-2">
+                  {[[false, `Timed – ${plan.minutes} min`], [true, "Untimed practice"]].map(([v, l]) => (
+                    <button key={String(v)} type="button" aria-pressed={untimed === v} onClick={() => setUntimed(v as boolean)}
+                      className={`${btn} border ${untimed === v ? "bg-brand-orange text-white border-brand-orange" : "border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-300 hover:border-brand-orange/50"}`}>{l as string}</button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+          </div>
+        )}
         <div className="mt-5 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/10">
           <table className="w-full text-[14px] text-left">
             <thead className="bg-zinc-50 dark:bg-white/5"><tr><th className="py-2.5 px-4">Section</th><th className="py-2.5 px-4">Questions</th></tr></thead>
@@ -188,7 +219,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
         </div>
         <ul className="mt-5 space-y-1.5 text-[13px] text-zinc-600 dark:text-zinc-400 list-disc pl-5">
           {cfg.markingText.map((t) => <li key={t}>{t}</li>)}
-          <li>The timer starts when you press Start and the test submits automatically when it reaches zero.</li>
+          <li>{untimed ? "Untimed mode: there is no countdown – submit whenever you are ready." : "The timer starts when you press Start and the test submits automatically when it reaches zero."}</li>
         </ul>
         {saved && phase === "setup" && (
           <div className="mt-5 rounded-2xl border border-brand-orange/40 bg-brand-orange/5 p-4 flex flex-wrap items-center justify-between gap-3 text-[14px]">
@@ -230,7 +261,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
                 </div>
               ))}
               <div className="col-span-2 sm:col-span-4 text-[13px] text-zinc-600 dark:text-zinc-400">
-                Accuracy: <b>{results.c + results.w ? Math.round((results.c / (results.c + results.w)) * 100) : 0}%</b> of attempted questions. {isGate ? "Practice score only – not a GATE score." : exam === "ltim" ? "Practice score: +1 per correct answer, no negative marking." : "Practice score using +4 / −1 marking."}
+                Accuracy: <b>{results.c + results.w ? Math.round((results.c / (results.c + results.w)) * 100) : 0}%</b> of attempted questions. {isGate ? "Practice score only – not a GATE score." : exam === "ltim" ? "Practice score: +1 per correct answer, no negative marking." : exam === "ibps-so-it" ? "Practice score using +1 / −0.25 marking – not an official IBPS score." : "Practice score using +4 / −1 marking."}
               </div>
             </div>
           </div>
@@ -352,7 +383,7 @@ export default function MockTestEngine({ exam }: { exam: ExamId }) {
       <div className={`${card} p-3 sm:p-4 mb-4 flex flex-wrap items-center gap-3 sticky top-20 z-20 backdrop-blur`}>
         <div className="font-bold text-zinc-900 dark:text-white text-[15px]">{cfg.name} mock</div>
         <div className="text-[13px] text-zinc-500">{answeredN}/{items.length} answered · {markedN} marked</div>
-        <div role="timer" aria-live="off" className={`ml-auto font-mono text-[18px] font-bold px-3 py-1 rounded-xl ${left <= 300 ? "bg-red-500/10 text-red-600" : "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"}`}>{hms(Math.max(0, left))}</div>
+        <div role="timer" aria-live="off" className={`ml-auto font-mono text-[18px] font-bold px-3 py-1 rounded-xl ${!untimed && left <= 300 ? "bg-red-500/10 text-red-600" : "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white"}`}>{untimed ? "Untimed" : hms(Math.max(0, left))}</div>
         <button type="button" onClick={() => setPaletteOpen((o) => !o)} className={`${btn} lg:hidden border border-zinc-300 dark:border-white/15`} aria-expanded={paletteOpen}>Palette</button>
         <button type="button" onClick={() => setConfirm(true)} className={`${btn} bg-zinc-900 text-white dark:bg-white dark:text-zinc-900`}>Submit</button>
       </div>

@@ -1,6 +1,6 @@
 import type { AnswerKey, ExamQuestion } from "./types";
 
-export type ExamId = "nimcet" | "cuet-mca" | "gate-da" | "gate-cse" | "ltim";
+export type ExamId = "nimcet" | "cuet-mca" | "gate-da" | "gate-cse" | "ltim" | "ibps-so-it";
 
 export type ExamConfig = {
   id: ExamId;
@@ -12,6 +12,10 @@ export type ExamConfig = {
   variants?: { label: string; scale: number; minutes: number }[];
   markingText: string[];
   shuffleWithinSection: boolean;
+  /** Optional: let the candidate pick a difficulty level on the setup screen. */
+  difficultyFilter?: boolean;
+  /** Optional: let the candidate switch the timer off (practice mode). */
+  allowUntimed?: boolean;
   load: () => Promise<{ questions: ExamQuestion[]; keys: AnswerKey[] }>;
 };
 
@@ -32,6 +36,7 @@ export function scoreOne(examId: ExamId, q: ExamQuestion, key: AnswerKey, r: Res
     const [lo, hi] = key.answer as [number, number];
     return Number.isFinite(v) && v >= lo && v <= hi ? { marks: q.marks, verdict: "correct" } : { marks: 0, verdict: "incorrect" };
   }
+  if (examId === "ibps-so-it") return r === key.answer ? { marks: 1, verdict: "correct" } : { marks: -0.25, verdict: "incorrect" };
   if (examId === "ltim") return r === key.answer ? { marks: 1, verdict: "correct" } : { marks: 0, verdict: "incorrect" };
   // NIMCET / CUET practice configuration: +4 / −1
   return r === key.answer ? { marks: 4, verdict: "correct" } : { marks: -1, verdict: "incorrect" };
@@ -165,6 +170,34 @@ export const EXAMS: Record<ExamId, ExamConfig> = {
     load: async () => {
       const [{ LTIM }, { fromMcq }] = await Promise.all([import("./banks/ltim"), import("./types")]);
       return fromMcq(LTIM, 1);
+    },
+  },
+  "ibps-so-it": {
+    id: "ibps-so-it",
+    name: "IBPS SO IT Officer",
+    minutes: 45,
+    sections: [
+      { name: "DBMS and SQL", count: 10 },
+      { name: "Operating Systems", count: 8 },
+      { name: "Computer Networks", count: 9 },
+      { name: "Data Structures and Algorithms", count: 8 },
+      { name: "Programming Languages", count: 7 },
+      { name: "Software Engineering", count: 6 },
+      { name: "Computer Organization", count: 6 },
+      { name: "Cybersecurity", count: 6 },
+    ],
+    variants: [{ label: "Half test – 30 questions, 23 min", scale: 0.5, minutes: 23 }],
+    markingText: [
+      "Practice configuration: 60 professional-knowledge questions in 45 minutes, drawn at random from a larger original bank.",
+      "+1 for a correct answer, −0.25 for a wrong answer, 0 if unanswered.",
+      "Independent practice test – these are original Skillsha questions, not actual IBPS questions, and the test does not replicate the latest official exam. Check the current IBPS SO notification for the official pattern.",
+    ],
+    shuffleWithinSection: true,
+    difficultyFilter: true,
+    allowUntimed: true,
+    load: async () => {
+      const [{ IBPS_SO_IT_A }, { IBPS_SO_IT_B }, { fromMcq }] = await Promise.all([import("./banks/ibps-so-it-a"), import("./banks/ibps-so-it-b"), import("./types")]);
+      return fromMcq([...IBPS_SO_IT_A, ...IBPS_SO_IT_B], 1);
     },
   },
 };
