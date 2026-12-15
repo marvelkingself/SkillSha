@@ -5,11 +5,11 @@
 export const WHATSAPP_NUMBER = "918090725049";
 
 export const WHATSAPP_MESSAGES = {
-  bookDemo: "Hi, I want to book a demo.",
-  apply: "Hi, I want to apply now.",
-  contact: "Hi, I want to contact you regarding your courses.",
-  enroll: "Hi, I want to enroll in your course.",
-  getStarted: "Hi, I want to get started.",
+  bookDemo: "Hello Skillsha Team, I’m interested in exploring your services and would like to schedule a demo. Please share the available slots.",
+  apply: "Hello Skillsha Team, I’m interested in applying for your program. Please guide me through the application process and next steps.",
+  contact: "Hello Skillsha Team, I would like to get in touch with your team regarding your programs and services. Could you please assist me?",
+  enroll: "Hello Skillsha Team, I’m interested in enrolling in your program. Kindly share the enrollment details, course information, and fee structure.",
+  getStarted: "Hello Skillsha Team, I’m interested in getting started with Skillsha. Please guide me on the next steps.",
 } as const;
 
 export type WhatsAppIntent = keyof typeof WHATSAPP_MESSAGES;
