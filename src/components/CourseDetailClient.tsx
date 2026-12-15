@@ -1,5 +1,6 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import React, { useState, useEffect, useRef } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -1972,7 +1973,7 @@ function DigitalMarketingPricingSection({ data }: { data: CourseData }) {
             </div>
 
             <button
-              onClick={() => window.dispatchEvent(new Event("openCounselingModal"))}
+              onClick={() => openWhatsApp("enroll")}
               className="mt-5 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-orange to-brand-red text-white text-xs font-bold hover:opacity-95 active:scale-98 transition shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
             >
               <span>Enrol at 50% Off / Claim Offer</span>
@@ -2481,7 +2482,7 @@ export default function CourseDetailClient({ id, data, city }: CourseDetailClien
   }, []);
 
   const openCounseling = () => {
-    window.dispatchEvent(new Event("openCounselingModal"));
+    openWhatsApp("contact");
   };
 
   const getBadgeColor = (color: string) => {

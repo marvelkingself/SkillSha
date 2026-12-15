@@ -1,5 +1,6 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -179,7 +180,7 @@ export default function Header() {
                           e.preventDefault();
                           track("Button Clicked", { button_name: "Header Talk to Mentor", location: "Header Dropdown" }, { flags: ["show-new-hero-banner"] });
                           if (typeof window !== 'undefined') {
-                            window.dispatchEvent(new Event('openCounselingModal'));
+                            openWhatsApp("contact");
                           }
                         }}
                         className="mt-3 w-full py-2 rounded-lg bg-gradient-to-r from-brand-orange to-brand-red text-white text-[9px] font-bold tracking-wider uppercase hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
@@ -267,7 +268,7 @@ export default function Header() {
                 e.preventDefault();
                 track("Button Clicked", { button_name: "Header Apply Now", location: "Header Desktop" }, { flags: ["show-new-hero-banner"] });
                 if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new Event('openCounselingModal'));
+                  openWhatsApp("apply");
                 }
               }}
               className="px-5 py-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-red hover:shadow-[0_4px_20px_rgba(37,99,235,0.3)] text-white font-bold text-xs uppercase tracking-wider hover:scale-105 active:scale-95 transition-all duration-300"
@@ -290,7 +291,7 @@ export default function Header() {
             onClick={(e) => {
               e.preventDefault();
               if (typeof window !== 'undefined') {
-                window.dispatchEvent(new Event('openCounselingModal'));
+                openWhatsApp("enroll");
               }
             }}
             className="px-3.5 py-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-red text-white font-bold text-[11px] uppercase tracking-wider active:scale-95 transition-all duration-300"

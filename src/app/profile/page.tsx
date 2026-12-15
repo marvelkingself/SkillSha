@@ -1,5 +1,6 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useState, useEffect } from "react";
@@ -453,7 +454,7 @@ export default function ProfilePage() {
 
   const triggerCounselingModal = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("openCounselingModal"));
+      openWhatsApp("bookDemo");
     }
   };
 

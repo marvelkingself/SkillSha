@@ -1,5 +1,6 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { track } from "@vercel/analytics";
@@ -108,7 +109,7 @@ export default function Hero() {
               e.preventDefault();
               track("Button Clicked", { button_name: "Hero Start Free Career Counselling", location: "Hero" }, { flags: ["show-new-hero-banner"] });
               if (typeof window !== 'undefined') {
-                window.dispatchEvent(new Event('openCounselingModal'));
+                openWhatsApp("bookDemo");
               }
             }}
             className="magnetic-btn relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-red text-white font-semibold text-base overflow-hidden transition-all hover:scale-[1.02] active:scale-95 w-full sm:w-fit shadow-[0_0_20px_rgba(37,99,235,0.3)]"

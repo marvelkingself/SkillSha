@@ -1,4 +1,5 @@
 "use client";
+import { openWhatsApp } from "@/lib/whatsapp";
 import React, { useState, useEffect } from 'react';
 import { track } from "@vercel/analytics";
 
@@ -102,7 +103,7 @@ export default function ApplicationCTA() {
                 e.preventDefault();
                 track("Button Clicked", { button_name: "ApplicationCTA Apply Now", location: "ApplicationCTA Section" }, { flags: ["show-new-hero-banner"] });
                 if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new Event('openCounselingModal'));
+                  openWhatsApp("apply");
                 }
               }}
               className="bg-gradient-to-r from-brand-orange to-brand-red text-white font-semibold px-8 py-3.5 rounded-[12px] hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)] flex items-center justify-center gap-3 w-full sm:w-auto text-[14px] tracking-wide"

@@ -1,5 +1,6 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import React from "react";
 import { useJourney } from "@/hooks/useJourney";
 import { JourneySidebar } from "./JourneySidebar";
@@ -75,7 +76,7 @@ export function JourneySection() {
   const triggerCounselingModal = (e: React.MouseEvent) => {
     e.preventDefault();
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("openCounselingModal"));
+      openWhatsApp("getStarted");
     }
   };
 

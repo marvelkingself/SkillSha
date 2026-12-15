@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
@@ -106,7 +107,7 @@ export default function CareersPage() {
                   </div>
                   <div className="shrink-0 flex items-center">
                     <a 
-                      href={role.ctaLink} 
+                      href={whatsappUrl("apply")} target="_blank" rel="noopener noreferrer" 
                       className="w-full md:w-auto text-center px-5 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold tracking-wide hover:scale-[1.02] active:scale-95 transition-all"
                     >
                       Apply Now →

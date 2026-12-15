@@ -1,12 +1,13 @@
 "use client";
 
+import { openWhatsApp } from "@/lib/whatsapp";
 import React from "react";
 
 export default function CareerSuccessSection() {
   const triggerCounselingModal = (e: React.MouseEvent) => {
     e.preventDefault();
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("openCounselingModal"));
+      openWhatsApp("enroll");
     }
   };
 
