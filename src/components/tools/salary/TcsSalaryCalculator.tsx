@@ -35,14 +35,35 @@ function incomeTax(taxable: number, regime: Regime) {
   return Math.max(0, t) * 1.04;
 }
 
-export default function TcsSalaryCalculator() {
-  const [preset, setPreset] = useState<"digital" | "custom">("digital");
-  const [ctcRaw, setCtcRaw] = useState("700000");
+/** Serializable company preset (safe to pass from a server component). */
+export type SalaryPackagePreset = { id: string; label: string; ctc: number; note: string };
+export type SalaryCompanyPreset = {
+  /** Used in the copied summary, e.g. "TCS Digital". */
+  summaryName: string;
+  packages: SalaryPackagePreset[];
+  basicPct?: number;
+  hraPct?: number;
+  /** Show the old vs new regime comparison above the breakup table. */
+  compareFirst?: boolean;
+};
+
+const TCS_PRESET: SalaryCompanyPreset = {
+  summaryName: "TCS Digital",
+  packages: [{ id: "digital", label: "TCS Digital default", ctc: 700000, note: "the figure commonly reported for TCS Digital fresher offers. It is not an official TCS figure; your offer letter may differ." }],
+  basicPct: 40,
+  hraPct: 50,
+};
+
+export default function TcsSalaryCalculator({ company = TCS_PRESET }: { company?: SalaryCompanyPreset }) {
+  const P = company.packages;
+  const dBasic = String(company.basicPct ?? 40), dHra = String(company.hraPct ?? 50);
+  const [preset, setPreset] = useState<string>(P[0]?.id ?? "custom");
+  const [ctcRaw, setCtcRaw] = useState(String(P[0]?.ctc ?? 700000));
   const [fy, setFy] = useState("2026-27");
   const [regime, setRegime] = useState<Regime>("new");
   const [state, setState] = useState("MH");
-  const [basicPct, setBasicPct] = useState("40");
-  const [hraPct, setHraPct] = useState("50");
+  const [basicPct, setBasicPct] = useState(dBasic);
+  const [hraPct, setHraPct] = useState(dHra);
   const [pfMode, setPfMode] = useState<"full" | "capped">("full");
   const [gratuity, setGratuity] = useState(true);
   const [rent, setRent] = useState("0");
@@ -51,7 +72,8 @@ export default function TcsSalaryCalculator() {
   const [dOther, setDOther] = useState("0");
   const [copied, setCopied] = useState(false);
 
-  const ctc = preset === "digital" ? 700000 : Number(ctcRaw);
+  const activePkg = P.find((p) => p.id === preset);
+  const ctc = activePkg ? activePkg.ctc : Number(ctcRaw);
   const r = useMemo(() => {
     const bp = Number(basicPct) / 100, hp = Number(hraPct) / 100;
     if (!Number.isFinite(ctc) || ctc < 100000 || ctc > 50000000) return { error: "Enter an annual CTC between ₹1,00,000 and ₹5,00,00,000." };
@@ -84,9 +106,9 @@ export default function TcsSalaryCalculator() {
   }, [ctc, basicPct, hraPct, pfMode, gratuity, state, rent, metro, d80c, dOther, regime]);
 
   const ok = "error" in r ? null : r;
-  const summary = ok ? `TCS Digital salary estimate (FY ${fy}, ${regime} regime, ${STATES[state].name}): CTC ${inr(ctc)}, gross ${inr(ok.gross)}/yr, monthly in-hand ≈ ${inr(ok.cur.takeHome / 12)}, annual take-home ≈ ${inr(ok.cur.takeHome)}. Estimate only – Skillsha` : "";
+  const summary = ok ? `${company.summaryName} salary estimate (FY ${fy}, ${regime} regime, ${STATES[state].name}): CTC ${inr(ctc)}, gross ${inr(ok.gross)}/yr, monthly in-hand ≈ ${inr(ok.cur.takeHome / 12)}, annual take-home ≈ ${inr(ok.cur.takeHome)}. Estimate only – Skillsha` : "";
   const copy = async () => { try { await navigator.clipboard.writeText(summary); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {} };
-  const reset = () => { setPreset("digital"); setCtcRaw("700000"); setFy("2026-27"); setRegime("new"); setState("MH"); setBasicPct("40"); setHraPct("50"); setPfMode("full"); setGratuity(true); setRent("0"); setMetro(true); setD80c("0"); setDOther("0"); };
+  const reset = () => { setPreset(P[0]?.id ?? "custom"); setCtcRaw(String(P[0]?.ctc ?? 700000)); setFy("2026-27"); setRegime("new"); setState("MH"); setBasicPct(dBasic); setHraPct(dHra); setPfMode("full"); setGratuity(true); setRent("0"); setMetro(true); setD80c("0"); setDOther("0"); };
 
   const rows = ok ? [
     ["Basic salary", ok.basic], ["HRA", ok.hra], ["Special allowance", ok.special], ["Gross salary", ok.gross, true],
@@ -97,12 +119,12 @@ export default function TcsSalaryCalculator() {
     <div className="max-w-6xl mx-auto grid gap-5 lg:grid-cols-[380px_1fr]">
       <div className={`${card} p-5 sm:p-6 space-y-4 h-fit`}>
         <div role="group" aria-label="Package" className="grid grid-cols-2 gap-2">
-          {([["digital", "TCS Digital default"], ["custom", "Custom CTC"]] as const).map(([k, l]) => (
+          {[...P.map((p) => [p.id, p.label] as const), ["custom", "Custom CTC"] as const].map(([k, l]) => (
             <button key={k} type="button" aria-pressed={preset === k} onClick={() => setPreset(k)} className={`${btn} border ${preset === k ? "bg-brand-orange text-white border-brand-orange" : "border-zinc-300 dark:border-white/15"}`}>{l}</button>
           ))}
         </div>
-        {preset === "digital" ? (
-          <p className="text-[13px] text-zinc-600 dark:text-zinc-400"><b>₹7,00,000 CTC</b> – the figure commonly reported for TCS Digital fresher offers. It is not an official TCS figure; your offer letter may differ.</p>
+        {activePkg ? (
+          <p className="text-[13px] text-zinc-600 dark:text-zinc-400"><b>{inr(activePkg.ctc)} CTC</b> – {activePkg.note}</p>
         ) : (
           <label className={lbl}>Annual CTC (₹)<input className={inp} inputMode="numeric" value={ctcRaw} onChange={(e) => setCtcRaw(e.target.value.replace(/[^\d]/g, ""))} /></label>
         )}
@@ -143,7 +165,7 @@ export default function TcsSalaryCalculator() {
       </div>
 
       {ok && (
-        <div className="space-y-5 min-w-0" aria-live="polite">
+        <div className={company.compareFirst ? "flex flex-col gap-5 min-w-0" : "space-y-5 min-w-0"} aria-live="polite">
           <div className={`${card} p-6 bg-gradient-to-br from-brand-orange/10 to-transparent`}>
             <div className="text-[12px] font-bold uppercase tracking-wider text-zinc-500">Estimated monthly in-hand · {regime} regime · FY {fy}</div>
             <div className="text-5xl sm:text-6xl font-black text-zinc-900 dark:text-white mt-1">{inr(ok.cur.takeHome / 12)}</div>
@@ -158,7 +180,7 @@ export default function TcsSalaryCalculator() {
             </div>
           </div>
 
-          <div className={`${card} p-5 sm:p-6`}>
+          <div className={`${card} p-5 sm:p-6${company.compareFirst ? " order-2" : ""}`}>
             <h2 className="text-[17px] font-bold mb-3">Monthly salary breakup</h2>
             <div className="overflow-x-auto"><table className="w-full text-[14px]">
               <thead><tr className="text-left text-zinc-500 text-[12px] uppercase"><th className="py-2">Component</th><th className="py-2 text-right">Monthly</th><th className="py-2 text-right">Annual</th></tr></thead>
@@ -173,7 +195,7 @@ export default function TcsSalaryCalculator() {
             <p className="mt-2 text-[12px] text-zinc-500">Professional tax: {STATES[state].note}.</p>
           </div>
 
-          <div className={`${card} p-5 sm:p-6`}>
+          <div className={`${card} p-5 sm:p-6${company.compareFirst ? " order-1 ring-2 ring-brand-orange/30" : ""}`}>
             <h2 className="text-[17px] font-bold mb-3">Old vs new tax regime</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {([["new", ok.nw], ["old", ok.od]] as const).map(([k, x]) => {

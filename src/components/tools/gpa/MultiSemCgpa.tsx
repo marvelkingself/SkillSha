@@ -17,6 +17,8 @@ const SCALES: Record<string, { label: string; max: number; grades: G[] }> = {
   "rtu": { label: "RTU CBCS (A++ to F) – as reported", max: 10, grades: [{ g: "A++", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8.5 }, { g: "B+", p: 8 }, { g: "B", p: 7.5 }, { g: "C+", p: 7 }, { g: "C", p: 6.5 }, { g: "D+", p: 6 }, { g: "D", p: 5.5 }, { g: "E+", p: 5 }, { g: "E", p: 4 }, { g: "F", p: 0 }] },
   "sppu-2019": { label: "SPPU 2019 pattern (O to F) – as reported", max: 10, grades: [{ g: "O", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8 }, { g: "B+", p: 7 }, { g: "B", p: 6 }, { g: "C", p: 5 }, { g: "P", p: 4 }, { g: "F", p: 0 }] },
   "jntuh-r22": { label: "JNTUH R22", max: 10, grades: [{ g: "O", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8 }, { g: "B+", p: 7 }, { g: "B", p: 6 }, { g: "C", p: 5 }, { g: "F", p: 0 }, { g: "Ab", p: 0 }] },
+  "tiet": { label: "Thapar (TIET) A to F – as reported", max: 10, grades: [{ g: "A+", p: 10 }, { g: "A", p: 10 }, { g: "A-", p: 9 }, { g: "B", p: 8 }, { g: "B-", p: 7 }, { g: "C", p: 6 }, { g: "C-", p: 5 }, { g: "E", p: 2 }, { g: "F", p: 0 }] },
+  "dsu": { label: "Dayananda Sagar University (O to F) – as reported", max: 10, grades: [{ g: "O", p: 10 }, { g: "A+", p: 9 }, { g: "A", p: 8 }, { g: "B+", p: 7 }, { g: "B", p: 6 }, { g: "C", p: 5 }, { g: "P", p: 4 }, { g: "F", p: 0 }] },
 };
 
 type Sub = { id: number; name: string; credits: string; grade: string; gp: string };
@@ -29,7 +31,7 @@ const sem = (n = 4, grade = ""): Sem => ({ id: uid++, subs: Array.from({ length:
  * Multi-semester SGPA / CGPA calculator (credit-weighted).
  * preset="jntuh-r22" locks the R22 grade map and shows the (disclosed) R22 percentage rule.
  */
-export default function MultiSemCgpa({ preset, uniName = "university" }: { preset?: "jntuh-r22" | "vignan-r22" | "mitwpu" | "rtu" | "sppu-2019"; uniName?: string }) {
+export default function MultiSemCgpa({ preset, uniName = "university" }: { preset?: "jntuh-r22" | "vignan-r22" | "mitwpu" | "rtu" | "sppu-2019" | "tiet" | "dsu"; uniName?: string }) {
   const locked = preset === "jntuh-r22";
   const uni = !!preset && !locked;
   const [scaleId, setScaleId] = useState(preset ?? "10-o");
