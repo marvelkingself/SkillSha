@@ -329,7 +329,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       heroSubtext: "Want a high-growth career in Data Analytics & Business Intelligence? SkillSha's Data Analytics Course with Gen AI teaches you the exact technologies modern tech companies demand—SQL, Power BI, Tableau, Python, Pandas, Machine Learning, and Generative AI.\n\nThis is a complete, hands-on certification program built for college graduates, working professionals, and career switchers worldwide. You will build and deploy real production dashboards, write SQL queries 5x faster with Gen AI, extract predictive business insights, and receive dedicated 100% placement support.\n\nLimited Time Offer: Transparent Fee ₹21,500 + 18% GST (Total ₹25,370) • 0% Interest EMI Starts at ₹4,622/Month",
       whyChooseList: {
         placement: [
-          "Direct referrals to 500+ tech companies hiring Data Analysts and BI Engineers",
+          "Direct referrals to 350+ tech companies hiring Data Analysts and BI Engineers",
           "Comprehensive resume review showcasing production-grade GitHub analytics repositories",
           "1-on-1 technical mock interviews covering SQL problem-solving and business case studies",
           "Salary negotiation guidance for roles averaging ₹6L to ₹15L+ per annum"
@@ -531,7 +531,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           "Week 24: End-to-end Capstone defense and 1-on-1 mock technical interviews"
         ],
         after: [
-          "Direct referral access to 500+ top tech startups, scale-ups, and global MNCs",
+          "Direct referral access to 350+ top tech startups, scale-ups, and global MNCs",
           "Exclusive Data Analytics interview question bank covering SQL, DAX, and Python internals",
           "Personalized 1-on-1 salary negotiation support for offers ranging ₹6L to ₹15L+ LPA",
           "Ongoing access to alumni community and weekly live masterclasses",
@@ -547,8 +547,8 @@ export const COURSES_DATA: Record<string, CourseData> = {
         ],
         stats: [
           { number: "₹6-10 LPA", label: "Starting Package" },
-          { number: "94%", label: "Placement Rate" },
-          { number: "500+", label: "Hiring Partners" },
+          { number: "96%", label: "Placement Rate" },
+          { number: "350+", label: "Hiring Partners" },
           { number: "45 Days", label: "Avg. Time to Placement" }
         ],
         bullets: [
@@ -624,7 +624,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           },
           {
             feature: "Placement Support",
-            skillsha: "Dedicated Placement Cell & 500+ Hiring Partners",
+            skillsha: "Dedicated Placement Cell & 350+ Hiring Partners",
             others: "Job board notifications only",
             selfPaced: "Zero placement or referral assistance"
           },
@@ -672,7 +672,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Tools Mastered: 15+ Enterprise Tools (SQL, Power BI, Tableau, Python, Gen AI)",
         "Tuition Fee: ₹21,500 + 18% GST (Total ₹25,370)",
         "EMI Options: Starting at ₹4,622/month for 6 months",
-        "Placement: Dedicated Career & Placement Assistance, 100+ Hiring Partners",
+        "Placement: Dedicated Career & Placement Assistance, 350+ Hiring Partners",
         "Certification: Industry-Recognized Data Analytics with Gen AI Certificate",
         "Physical Centre: D-34, Sector - 2, Noida, Uttar Pradesh (Near Sec 16 & 15 Metro)",
         "Online Mode: Live Interactive Batches across India with direct mentor support"
@@ -710,7 +710,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       },
       {
         q: "Does Skillsha provide placement assistance?",
-        a: "Yes, Skillsha provides dedicated career and placement assistance including 1-on-1 resume reviews, GitHub portfolio optimization, mock technical interviews, and connections to corporate hiring drives across 100+ hiring partners."
+        a: "Yes, Skillsha provides dedicated career and placement assistance including 1-on-1 resume reviews, GitHub portfolio optimization, mock technical interviews, and connections to corporate hiring drives across 350+ hiring partners."
       },
       {
         q: "How many live sessions and content hours are included?",
@@ -966,7 +966,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       heroSubtext: "Ready to build a global career in digital marketing? Skillsha's Digital Marketing Course is designed for professionals worldwide who want to master modern marketing strategies powered by generative AI.\n\nThis isn't outdated training from 2015. This is a comprehensive Digital Marketing Course that combines proven marketing fundamentals with cutting-edge Gen AI tools that top companies are using right now in 2024 and beyond.\n\nWhether you're in North America, Europe, Asia, or anywhere globally, digital marketing jobs are in high demand. The challenge? Most Digital Marketing Training still teaches traditional methods. Skillsha bridges that gap by integrating AI into every aspect of your Digital Marketing Course.\n\nLimited Time Offer: 50% Discount + Cashback + 0% Interest EMI Available Worldwide",
       whyChooseList: {
         placement: [
-          "Direct introductions to 500+ hiring companies globally",
+          "Direct introductions to 350+ hiring companies globally",
           "Mock interviews with industry professionals from top companies",
           "Resume optimization for international job applications",
           "LinkedIn profile building for global visibility",
@@ -1199,13 +1199,13 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Format: Live or self-paced, both equally effective",
         "Cost: 50% discount available (₹13,000 / ~$156 USD / ~€145 EUR)",
         "Payment: 0% interest EMI option globally",
-        "Placement: 100% support, 94% success rate",
+        "Placement: 100% support, 96% success rate",
         "Certificate: Industry-recognized worldwide",
         "Access: Lifetime course material access",
         "Mentorship: Personal guidance from trainers",
         "Community: Global network of marketers"
       ],
-      disclaimer: "Disclaimer: Results vary based on individual effort, prior experience, and market conditions. While we maintain 94% placement rate, employment is not guaranteed. Course outcomes depend on active participation and commitment."
+      disclaimer: "Disclaimer: Results vary based on individual effort, prior experience, and market conditions. While we maintain 96% placement rate, employment is not guaranteed. Course outcomes depend on active participation and commitment."
     }
   },
   "digital-marketing-noida": {
@@ -1409,7 +1409,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       { q: "Will learning AI tools in the Digital Marketing Course in Noida make me dependent on them?", a: "No. The Digital Marketing Course in Noida teaches you when to use AI and when to rely on human judgment. We emphasize that AI is a multiplier—good marketers become better marketers with AI. Poor marketers stay poor. You'll learn to think first, then use AI to execute faster." },
       { q: "How much time should I dedicate daily to the Digital Marketing Course in Noida?", a: "We recommend 3-4 hours per week for live classes plus 2-3 hours for assignments and projects. If you're self-paced, you can spread this however you like. Total commitment: 5-6 hours per week over 24 weeks (6 months) to complete the Digital Marketing Course in Noida properly." },
       { q: "Can I get a job abroad with this Digital Marketing Course in Noida certification?", a: "International job requirements vary, but the digital marketing skills taught in our Digital Marketing Course in Noida are universally applicable. Many graduates work for international brands or companies with offices in other countries. However, visa sponsorship and international positions depend on specific company policies—not just your certification." },
-      { q: "What's the difference between Skillsha's Digital Marketing Course in Noida and other courses?", a: "Three things: (1) Our trainers actively practice what they teach—they're not just teachers, (2) We focus on AI integration, which most competitors don't, (3) Our placement support is structured and results-backed (94% placement rate). Compare this with generic online courses that teach outdated strategies." },
+      { q: "What's the difference between Skillsha's Digital Marketing Course in Noida and other courses?", a: "Three things: (1) Our trainers actively practice what they teach—they're not just teachers, (2) We focus on AI integration, which most competitors don't, (3) Our placement support is structured and results-backed (96% placement rate). Compare this with generic online courses that teach outdated strategies." },
       { q: "Is the Digital Marketing Course in Noida updated regularly?", a: "Yes. Digital marketing changes fast. We update the Digital Marketing Course in Noida quarterly to reflect new tools, platforms, and AI capabilities. Alumni also get lifetime access to course updates, so your knowledge doesn't become obsolete." }
     ],
     portfolioProjects: [
@@ -1442,7 +1442,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       heroSubtext: "Are you looking to build a career in digital marketing? Skillsha's Digital Marketing Course in Noida is your answer. This isn't just any training program—it's a complete transformation journey that combines traditional digital marketing expertise with cutting-edge generative AI tools that shape today's marketing industry.\n\nNoida has become a hub for digital talent, and companies across NCR are actively hiring skilled digital marketers. The only problem? Most courses teach you outdated strategies. Our Digital Marketing Course in Noida bridges that gap by teaching you AI-powered marketing techniques that companies actually use right now.\n\nSpecial Offer: Get 50% Discount (₹15,000 instead of ₹30,000) + ₹2,000 Cashback + 0% Interest EMI Available",
       whyChooseList: {
         placement: [
-          "Direct job introductions to 500+ hiring companies in NCR",
+          "Direct job introductions to 350+ hiring companies in NCR",
           "Mock interviews conducted by industry professionals",
           "Resume and portfolio reviews tailored to job market demands",
           "LinkedIn optimization workshops",
@@ -1670,13 +1670,13 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Format: Live or self-paced, both equally effective",
         "Cost: 50% discount (₹13,000 final cost)",
         "Payment: 0% interest EMI option",
-        "Placement: 100% support, 94% success rate",
+        "Placement: 100% support, 96% success rate",
         "Certificate: Industry-recognized worldwide",
         "Access: Lifetime course updates",
         "Mentorship: Personal guidance from trainers",
         "Community: Alumni network of NCR professionals"
       ],
-      disclaimer: "Disclaimer: Results vary based on individual effort, prior experience, and market conditions. While we maintain 94% placement rate, employment is not guaranteed. Course outcomes depend on active participation and commitment."
+      disclaimer: "Disclaimer: Results vary based on individual effort, prior experience, and market conditions. While we maintain 96% placement rate, employment is not guaranteed. Course outcomes depend on active participation and commitment."
     }
   },
   "digital-marketing": {
@@ -2294,7 +2294,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       ],
       quickFacts: [
         "Format: Live Classes + Portfolio Workshops",
-        "Graduation Rate: 94% Secure Job in 60 Days",
+        "Graduation Rate: 96% Secure Job in 60 Days",
         "Refund Policy: 7-Day Money Back Guarantee",
         "Average starting package: ₹12L+ per annum",
         "Access: Lifetime course materials & updates",
@@ -2558,7 +2558,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       heroSubtext: "Want a high-growth career in Cloud & DevOps Engineering? SkillSha's DevOps Course with Gen AI teaches you the exact technologies modern tech companies demand—Linux, Docker, Kubernetes, Terraform, AWS, Jenkins, GitHub Actions, and AIOps.\n\nThis is a complete, hands-on certification program built for developers, system administrators, and tech professionals worldwide. You will build and deploy real production infrastructure on AWS, automate GitOps delivery pipelines, leverage Gen AI to write IaC 5x faster, and receive dedicated 100% placement support.\n\nLimited Time Offer: 50% Discount + Cashback + 0% Interest EMI Available Worldwide",
       whyChooseList: {
         placement: [
-          "Direct referrals to 500+ tech companies hiring DevOps Engineers and SREs",
+          "Direct referrals to 350+ tech companies hiring DevOps Engineers and SREs",
           "Comprehensive resume review showcasing production-grade GitHub infrastructure code",
           "1-on-1 technical mock interviews covering container orchestration and system architecture",
           "Salary negotiation guidance for roles averaging ₹14L to ₹24L+ per annum"
@@ -2774,7 +2774,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           "Week 22: Terminal debugging challenge & scenario-based incident response mocks"
         ],
         after: [
-          "Direct referral access to 500+ top tech startups, scale-ups, and MNCs",
+          "Direct referral access to 350+ top tech startups, scale-ups, and MNCs",
           "Exclusive DevOps interview question bank covering K8s, AWS, and Linux internals",
           "Personalized 1-on-1 salary negotiation support for offers up to ₹24L+ LPA",
           "Ongoing access to alumni community and weekly live Q&A sessions",
@@ -2790,8 +2790,8 @@ export const COURSES_DATA: Record<string, CourseData> = {
         ],
         stats: [
           { number: "₹14L+", label: "Avg. Starting Package" },
-          { number: "94%", label: "Placement Rate" },
-          { number: "500+", label: "Hiring Tech Partners" },
+          { number: "96%", label: "Placement Rate" },
+          { number: "350+", label: "Hiring Tech Partners" },
           { number: "45 Days", label: "Avg. Time to Placement" }
         ],
         bullets: [
@@ -2961,7 +2961,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Cloud Platform: AWS (Amazon Web Services) & Multi-Cloud fundamentals",
         "Cost: 50% discount available (₹18,000 final cost with cashback)",
         "Payment: 0% Interest EMI options worldwide",
-        "Placement: 100% Placement Support, 94% Success Rate",
+        "Placement: 100% Placement Support, 96% Success Rate",
         "Certification: Industry-Recognized DevOps & AIOps Certification",
         "Access: Lifetime access to course recordings, repositories & community"
       ],
@@ -3218,7 +3218,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
       heroSubtext: "Are you looking to build a high-income career in paid media, media buying, and conversion tracking? Skillsha's Performance Marketing Course in Noida gives you hands-on experience running live paid campaigns on Google and Meta Ads with real budgets, conversion analytics, and an included internship.\n\nNoida and NCR are home to hundreds of high-growth startups, D2C brands, and marketing agencies searching for talent that understands ROAS, GTM, and CAC over vanity impressions. Learn practical performance marketing from Mr. Ibaad and graduate with a verified campaign portfolio.\n\nSpecial Offer: 50% Discount (₹15,500 instead of ₹31,000) + ₹2,000 Cashback + 0% Interest EMI Available in Noida",
       whyChooseList: {
         placement: [
-          "Direct referrals to 500+ agencies, D2C brands, and startups across Noida & NCR",
+          "Direct referrals to 350+ agencies, D2C brands, and startups across Noida & NCR",
           "Mock interviews conducted by active media buyers and performance marketers",
           "Resume and Looker Studio portfolio review tailored to modern hiring demands",
           "Dedicated placement coordinator sending curated performance marketing openings",
@@ -3390,7 +3390,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           "Week 20: Mock interview round 2 (live case-study solving & budget scaling logic)"
         ],
         after: [
-          "Profile featured on Skillsha's hiring portal with direct access to 500+ partners",
+          "Profile featured on Skillsha's hiring portal with direct access to 350+ partners",
           "Dedicated placement coordinator shares 2-3 verified job openings weekly",
           "Direct candidate submissions to hiring agencies in Sector 62, Sector 18, and NCR",
           "Weekly alumni interview prep sessions and case-study discussions",
@@ -3491,12 +3491,12 @@ export const COURSES_DATA: Record<string, CourseData> = {
         "Tuition: ₹15,500 (50% discount) with ₹2,000 cashback option",
         "Payment: 0% Interest EMI from ₹2,750/month",
         "Internship: Included 6-week hands-on performance capstone",
-        "Placement: 100% placement support with 94% placement rate",
+        "Placement: 100% placement support with 96% placement rate",
         "Certification: Skillsha Performance Marketing Verified Certificate",
         "Lead Trainer: Mr. Ibaad (SEM & CRO Expert, 12+ Yrs Experience)",
         "Location: D-34, Sector 2, Noida, UP (near Sector 16 Metro)"
       ],
-      disclaimer: "Disclaimer: Results vary based on individual effort, prior background, and market conditions. While we maintain a 94% placement track record and provide 100% placement support, employment and exact salaries are not guaranteed. Course outcomes depend on active cohort participation and portfolio completion."
+      disclaimer: "Disclaimer: Results vary based on individual effort, prior background, and market conditions. While we maintain a 96% placement track record and provide 100% placement support, employment and exact salaries are not guaranteed. Course outcomes depend on active cohort participation and portfolio completion."
     }
   }
 };

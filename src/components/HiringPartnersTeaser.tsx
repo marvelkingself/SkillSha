@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const STATS = [
-  { value: "500+", label: "Hiring Partners" },
+  { value: "350+", label: "Hiring Partners" },
   { value: "14 Days", label: "Avg. Time to Hire" },
-  { value: "93%", label: "Placement Success" },
+  { value: "96%", label: "Placement Success" },
   { value: "₹12L+", label: "Avg. Starting Package" },
 ];
 

@@ -76,7 +76,7 @@ export const FROZEN_DATA_ANALYTICS_FACTS = {
   phone: '+91 73030 82191',
   email: 'info@skillsha.com',
   heroStats: [
-    '100+ Hiring Partners',
+    '350+ Hiring Partners',
     '1000+ Students Trained',
     '100+ Corporate Tie-ups',
     'Cities Across India',
@@ -96,7 +96,7 @@ export const FROZEN_DATA_ANALYTICS_FACTS = {
   },
   placement: {
     studentsPlaced: '5,500+ students placed',
-    partners: '100+ Hiring Partners',
+    partners: '350+ Hiring Partners',
     tieUps: '100+ Corporate Tie-ups',
   },
   trainers: {

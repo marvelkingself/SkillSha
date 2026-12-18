@@ -10,7 +10,7 @@ export default function PlacementReportPage() {
   const stats = [
     { label: "Highest Package Offered", value: "₹48.2 LPA", change: "+12% YoY" },
     { label: "Average Package", value: "₹9.8 LPA", change: "+8% YoY" },
-    { label: "Placement Success Rate", value: "96.8%", change: "Industry Leading" },
+    { label: "Placement Success Rate", value: "96%", change: "Industry Leading" },
     { label: "Average Time to Placement", value: "22 Days", change: "Fast-Track" }
   ];
 

@@ -434,7 +434,7 @@ export function AlumniCompanies() {
           <h2 className="text-2xl md:text-[36px] font-semibold text-zinc-900 dark:text-white leading-tight">
             SkillSha Alumni Work at <span className="text-gradient">the Best Companies</span>
           </h2>
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-2">SkillSha graduates placed across 500+ companies worldwide.</p>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-2">SkillSha graduates placed across 350+ companies worldwide.</p>
         </div>
 
         <div className="relative">
@@ -466,7 +466,7 @@ export function AlumniCompanies() {
 
         <div id="alumni-stats" className="mt-12 flex flex-nowrap justify-center gap-2 md:gap-4 px-2 md:px-4">
           <div className="stat-hang origin-top rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 md:px-8 py-5 text-center min-w-[100px] md:min-w-[130px]">
-            <AnimatedCounter target={500} suffix="+" />
+            <AnimatedCounter target={350} suffix="+" />
             <div className="text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium whitespace-nowrap">Companies</div>
           </div>
           <div className="stat-hang origin-top [animation-delay:0.4s] rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 md:px-8 py-5 text-center min-w-[100px] md:min-w-[130px]">
@@ -474,7 +474,7 @@ export function AlumniCompanies() {
             <div className="text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium whitespace-nowrap">Avg. Package</div>
           </div>
           <div className="stat-hang origin-top [animation-delay:0.8s] rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 md:px-8 py-5 text-center min-w-[100px] md:min-w-[130px]">
-            <AnimatedCounter target={93} suffix="%" />
+            <AnimatedCounter target={96} suffix="%" />
             <div className="text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium whitespace-nowrap">Placement Rate</div>
           </div>
         </div>

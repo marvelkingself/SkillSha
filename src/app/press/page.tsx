@@ -20,7 +20,7 @@ export default function PressMediaPage() {
     },
     {
       date: "April 10, 2026",
-      title: "Bridging the Technical Gap: 93% of SkillSha Graduates Placed Within 90 Days",
+      title: "Bridging the Technical Gap: 96% of SkillSha Graduates Placed Within 90 Days",
       snippet: "Reports confirm that project-based educational frameworks produce higher immediate workforce output than traditional theoretical programs."
     },
     {

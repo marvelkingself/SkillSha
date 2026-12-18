@@ -203,7 +203,7 @@ export default function Hero() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           <StatCounter target={500} suffix="+" label="Graduates" />
           <StatCounter target={12} suffix="L+" label="Avg. Package" />
-          <StatCounter target={93} suffix="%" label="Placement Rate" />
+          <StatCounter target={96} suffix="%" label="Placement Rate" />
           <StatCounter target={4.9} suffix="" decimal={true} label="Rating" hasStar={true} />
         </div>
       </section>

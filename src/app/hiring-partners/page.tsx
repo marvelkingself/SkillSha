@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function HiringPartnersPage() {
   const statistics = [
-    { value: "100+", label: "Hiring Partners" },
+    { value: "350+", label: "Hiring Partners" },
     { value: "30 Days", label: "Avg. Time to Hire" },
-    { value: "80%", label: "Placement Success" },
+    { value: "96%", label: "Placement Success" },
     { value: "₹5-10 LPA", label: "Avg. Starting Package" }
   ];
 

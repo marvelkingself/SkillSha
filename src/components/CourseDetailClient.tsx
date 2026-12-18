@@ -164,7 +164,7 @@ function DigitalMarketingWhySection({ data }: { data: CourseData }) {
             </ul>
           </div>
           <div className="mt-8 pt-4 border-t border-zinc-100 dark:border-white/5 text-zinc-500 dark:text-zinc-400 text-xs italic font-medium leading-relaxed">
-            {ov.placementFooter || "Last year, 94% of our graduates secured jobs within 60 days. That's not a promise—that's our track record."}
+            {ov.placementFooter || "Last year, 96% of our graduates secured jobs within 60 days. That's not a promise—that's our track record."}
           </div>
         </div>
 
@@ -1841,7 +1841,7 @@ function DigitalMarketingStoriesSection({ data }: { data: CourseData }) {
   if (!content) return null;
 
   const stats = [
-    { label: "Placement Rate", val: "94%", desc: "Within 60 days of completion" },
+    { label: "Placement Rate", val: "96%", desc: "Within 60 days of completion" },
     { label: "Starting Salary", val: "$2.5k-$4k", desc: "Average monthly range globally" },
     { label: "Salary Growth", val: "+50%", desc: "Common package increase" },
     { label: "Graduate Satisfaction", val: "98%", desc: "Would recommend the course" }

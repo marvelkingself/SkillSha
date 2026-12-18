@@ -609,7 +609,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
           "name": `Does Skillsha provide placement assistance for ${cityAnalytics.city} learners?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Yes, Skillsha provides dedicated career and placement assistance to all eligible ${cityAnalytics.city} learners. Career support includes one-on-one resume reviews, GitHub portfolio optimization, mock technical interviews, and connections to corporate hiring drives across our network of 100+ hiring partners. Source: Skillsha internal placement records, reviewed 6 October 2026.`
+            "text": `Yes, Skillsha provides dedicated career and placement assistance to all eligible ${cityAnalytics.city} learners. Career support includes one-on-one resume reviews, GitHub portfolio optimization, mock technical interviews, and connections to corporate hiring drives across our network of 350+ hiring partners. Source: Skillsha internal placement records, reviewed 6 October 2026.`
           }
         },
         {
@@ -845,7 +845,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     "name": "What's the difference between Skillsha's Digital Marketing Course and other programs?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Unlike standard theory-based programs, SkillSha's course integrates Generative AI into every marketing module. You gain live campaign experience with real budgets, build a professional GitHub portfolio, and receive direct introductions to 500+ global hiring partners."
+                      "text": "Unlike standard theory-based programs, SkillSha's course integrates Generative AI into every marketing module. You gain live campaign experience with real budgets, build a professional GitHub portfolio, and receive direct introductions to 350+ global hiring partners."
                     }
                   },
                   {
