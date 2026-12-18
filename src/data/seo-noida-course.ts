@@ -411,7 +411,7 @@ export const SEO_NOIDA_COURSE: CourseData = {
       ]
     },
     enrollment: [
-      { step: "Step 1", title: "Book a Free Counselling Call", bullets: ["Phone: +91 73030 82191", "Email: info@skillsha.com"] },
+      { step: "Step 1", title: "Book a Free Counselling Call", bullets: ["Phone: +91 73030 82191 / +91 80907 25049", "Email: info@skillsha.com"] },
       { step: "Step 2", title: "Discuss Your Goals", bullets: ["Pick a batch and language preference (Hindi, English or both)"] },
       { step: "Step 3", title: "Choose Your Format", bullets: ["Online, offline or hybrid"] },
       { step: "Step 4", title: "Complete Enrollment", bullets: ["Pay by cash, card or EMI and complete enrollment"] },

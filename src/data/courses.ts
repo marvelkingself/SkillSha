@@ -1659,7 +1659,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         { name: "Rohit P. (Noida)", before: "Marketing professional stuck using outdated strategies", after: "Senior Digital Marketer at e-commerce brand, earning ₹5.5 Lakh/year", body: "The AI integration in the Digital Marketing Course in Noida was exactly what I needed. I was worried about automation replacing my job, but Skillsha showed me how to leverage AI. Got promoted faster than expected.", result: "50% salary increase, management opportunity" }
       ],
       enrollment: [
-        { step: "Step 1", title: "Schedule a Free Consultation", bullets: ["Contact Skillsha's course counselor to discuss career goals", "Understand format options & payment plan", "Phone: +91 73030 82191, Email: info@skillsha.com"] },
+        { step: "Step 1", title: "Schedule a Free Consultation", bullets: ["Contact Skillsha's course counselor to discuss career goals", "Understand format options & payment plan", "Phone: +91 73030 82191 / +91 80907 25049, Email: info@skillsha.com"] },
         { step: "Step 2", title: "Take the Free Intro Assessment", bullets: ["Quick 20-minute evaluation to align goals", "Understand learning style preference", "Identify priority topics"] },
         { step: "Step 3", title: "Choose Your Learning Format", bullets: ["Option A: Instructor-Led Live Classes (Real-time classes, Batch size 15-20, personalized attention)", "Option B: Self-Paced with Recorded Sessions (Watch on schedule, weekly doubt-clearing, complete in 3-6 months)"] },
         { step: "Step 4", title: "Complete Enrollment Formalities", bullets: ["Pay enrollment fee (full or EMI option)", "Sign the course agreement", "Receive login credentials and start date"] },
@@ -3471,7 +3471,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           result: "Landed first job within 30 days of internship completion"
         },
         {
-          name: "Rahul M. (Ghaziabad)",
+          name: "Rahul M. (Noida)",
           before: "Freelancer struggling with inconsistent ad results and low client retainers",
           after: "Senior Media Buyer managing ₹15L monthly ad spend, earning ₹7.5 Lakh/year",
           body: "Learning CRO and proper GA4/CAPI tracking was the biggest turning point. I stopped guessing why campaigns failed and started fixing conversion drop-offs. Skillsha helped me transition to a high-paying full-time role.",
@@ -3479,7 +3479,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
         }
       ],
       enrollment: [
-        { step: "Step 1", title: "Schedule a Free Counseling Call", bullets: ["Connect with a Skillsha course advisor to evaluate your career goals", "Understand batch options (Classroom in Sector 2 Noida vs Live Online)", "Review installment and cashback payment options", "Phone: +91 73030 82191, Email: info@skillsha.com"] },
+        { step: "Step 1", title: "Schedule a Free Counseling Call", bullets: ["Connect with a Skillsha course advisor to evaluate your career goals", "Understand batch options (Classroom in Sector 2 Noida vs Live Online)", "Review installment and cashback payment options", "Phone: +91 73030 82191 / +91 80907 25049, Email: info@skillsha.com"] },
         { step: "Step 2", title: "Attend the Strategy Orientation", bullets: ["Short 20-minute evaluation to align your current marketing knowledge", "Learn how the live budget labs and internship milestones operate", "Receive onboarding checklist for Google Ads and Meta accounts"] },
         { step: "Step 3", title: "Select Your Learning Mode", bullets: ["Classroom/Hybrid Track: In-person lab sessions at Sector 2 Noida centre (near Sector 16 Metro)", "Live Online Track: Real-time interactive weekend or weekday evening cohorts"] },
         { step: "Step 4", title: "Complete Enrollment", bullets: ["Choose one-time payment with ₹2,000 cashback or 0% interest EMI", "Sign the student enrollment agreement and receive portal credentials", "Join the private student cohort and mentor channel"] },

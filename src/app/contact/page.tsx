@@ -30,8 +30,8 @@ interface CityNode {
 }
 
 const CITIES: CityNode[] = [
-  // North (Noida/Delhi/Ghaziabad central Hub)
-  { id: "ncr", name: "Delhi NCR (Noida, Ghaziabad, Gurgaon)", x: 215, y: 155, isHub: true, status: "Skillsha Central Training & Placement Hub" },
+  // North (Noida/Delhi central Hub)
+  { id: "ncr", name: "Delhi NCR (Noida, Delhi, Gurgaon)", x: 215, y: 155, isHub: true, status: "Skillsha Central Training & Placement Hub" },
   { id: "jaipur", name: "Jaipur", x: 175, y: 185, status: "Active Learning Circle" },
   { id: "lucknow", name: "Lucknow", x: 265, y: 175, status: "Active Learning Circle" },
   { id: "chandigarh", name: "Chandigarh", x: 205, y: 110, status: "Active Learning Circle" },
@@ -280,7 +280,7 @@ export default function ContactPage() {
                   <div className="space-y-1 text-left">
                     <h4 className="text-[12px] font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider">📱 Call or WhatsApp</h4>
                     <p className="text-[12px] text-zinc-700 dark:text-zinc-300 font-extrabold">
-                      Mobile: <a href="tel:+917303082191" className="text-brand-orange hover:underline font-bold">+91 7303082191</a>
+                      Mobile: <a href="tel:+917303082191" className="text-brand-orange hover:underline font-bold">+91 7303082191</a>, <a href="tel:+918090725049" className="text-brand-orange hover:underline font-bold">+91 8090725049</a>
                     </p>
                     <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-semibold">
                       (Available: Monday to Saturday | 10:00 AM to 7:00 PM)
@@ -565,7 +565,7 @@ export default function ContactPage() {
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {[
-                  "Delhi, Noida, Ghaziabad, Gurgaon",
+                  "Delhi, Noida, Gurgaon",
                   "Mumbai, Pune, Nagpur",
                   "Bengaluru, Hyderabad, Chennai",
                   "Jaipur, Lucknow, Chandigarh",

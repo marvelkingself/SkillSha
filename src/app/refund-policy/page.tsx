@@ -528,7 +528,7 @@ export default function RefundPolicyPage() {
                       </span>
                       <p className="text-zinc-900 dark:text-white font-bold flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5 text-brand-orange" />
-                        <a href="tel:+917303082191" className="text-brand-orange hover:underline font-extrabold">+91 7303082191</a>
+                        <a href="tel:+917303082191" className="text-brand-orange hover:underline font-extrabold">+91 7303082191</a>, <a href="tel:+918090725049" className="text-brand-orange hover:underline font-extrabold">+91 8090725049</a>
                       </p>
                     </div>
                   </div>
@@ -557,7 +557,7 @@ export default function RefundPolicyPage() {
                 </h2>
                 <div className="text-xs md:text-sm text-zinc-655 dark:text-zinc-405 leading-relaxed font-semibold">
                   <p>
-                    This Refund Policy is subject to change at any time without prior notice. All disputes shall be governed under the jurisdiction of Ghaziabad, Uttar Pradesh, India.
+                    This Refund Policy is subject to change at any time without prior notice. All disputes shall be governed under the jurisdiction of Noida (Gautam Buddh Nagar), Uttar Pradesh, India.
                   </p>
                   <p className="mt-4 text-center font-heading text-brand-orange text-sm font-bold animate-pulse">
                     Thank You for Trusting Skillsha ❤️ We are honored to be a part of your IT learning journey. Let’s grow together!

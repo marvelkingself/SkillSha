@@ -73,7 +73,7 @@ export const FROZEN_DATA_ANALYTICS_FACTS = {
   badge: '2+ Years of Excellence',
   centre:
     'D-34, Sector - 2, Noida, Uttar Pradesh - 201301, Near Noida Sector 16 and 15 Metro Station',
-  phone: '+91 73030 82191',
+  phone: '+91 73030 82191 / +91 80907 25049',
   email: 'info@skillsha.com',
   heroStats: [
     '350+ Hiring Partners',

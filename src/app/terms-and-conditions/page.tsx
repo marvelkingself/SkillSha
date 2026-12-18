@@ -106,7 +106,7 @@ export default function TermsAndConditionsPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 hidden sm:inline" />
               <span>Published PAN India</span>
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 hidden sm:inline" />
-              <span>Legal Authority: Ghaziabad Jurisdiction</span>
+              <span>Legal Authority: Noida Jurisdiction</span>
             </div>
 
             <p className="text-[13px] md:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-semibold max-w-4xl">
@@ -497,7 +497,7 @@ export default function TermsAndConditionsPage() {
                 </h2>
                 <div className="text-xs md:text-sm text-zinc-655 dark:text-zinc-405 leading-relaxed font-semibold">
                   <p>
-                    These Terms shall be governed by and construed in accordance with the laws of India. All disputes are subject to the jurisdiction of courts in Ghaziabad, Uttar Pradesh.
+                    These Terms shall be governed by and construed in accordance with the laws of India. All disputes are subject to the jurisdiction of courts in Noida (Gautam Buddh Nagar), Uttar Pradesh.
                   </p>
                 </div>
               </article>

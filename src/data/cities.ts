@@ -8,7 +8,6 @@ export const CITIES_LIST: CityInfo[] = [
   { slug: "delhi", name: "Delhi", state: "NCR" },
   { slug: "noida", name: "Noida", state: "Uttar Pradesh" },
   { slug: "gurugram", name: "Gurugram", state: "Haryana" },
-  { slug: "ghaziabad", name: "Ghaziabad", state: "Uttar Pradesh" },
   { slug: "greater-noida", name: "Greater Noida", state: "Uttar Pradesh" },
   { slug: "faridabad", name: "Faridabad", state: "Haryana" },
   { slug: "lucknow", name: "Lucknow", state: "Uttar Pradesh" },

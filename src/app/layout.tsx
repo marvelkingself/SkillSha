@@ -97,7 +97,7 @@ export default async function RootLayout({
                   "description": "SkillSha is a live, mentor-led IT and digital marketing training institute offering placement-oriented programs in Data Science, Machine Learning, Automation Testing, and more.",
                   "foundingDate": "2025",
                   "email": "info@skillsha.com",
-                  "telephone": "+91-7303082191",
+                  "telephone": ["+91-7303082191", "+91-8090725049"],
                   "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "D-34, Sector - 2, Near Noida Sector 16 Metro Station",

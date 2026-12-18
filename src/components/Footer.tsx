@@ -419,6 +419,8 @@ export default function Footer() {
                 <div className="flex items-center gap-3 text-xs">
                     <a href="tel:+917303082191" className="hover:text-brand-orange transition-colors">📞 +91 7303082191</a>
                     <span className="text-zinc-300 dark:text-zinc-700">|</span>
+                    <a href="tel:+918090725049" className="hover:text-brand-orange transition-colors">+91 8090725049</a>
+                    <span className="text-zinc-300 dark:text-zinc-700">|</span>
                     <a href="mailto:info@skillsha.com" className="hover:text-brand-orange transition-colors">✉️ info@skillsha.com</a>
                 </div>
             </div>
