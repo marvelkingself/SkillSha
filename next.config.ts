@@ -18,16 +18,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
     {
-        "source": "/course/:prefix(.*)-ghaziabad-:suffix(.*)",
-        "destination": "/course/:prefix-noida-:suffix",
-        "permanent": true
-    },
-    {
-        "source": "/course/:prefix(.*)-ghaziabad",
-        "destination": "/course/:prefix-noida",
-        "permanent": true
-    },
-    {
         "source": "/digital-marketing-with-gen-ai",
         "destination": "/course/digital-marketing-course-with-gen-ai",
         "permanent": true

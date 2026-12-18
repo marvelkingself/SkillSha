@@ -3471,7 +3471,7 @@ export const COURSES_DATA: Record<string, CourseData> = {
           result: "Landed first job within 30 days of internship completion"
         },
         {
-          name: "Rahul M. (Noida)",
+          name: "Rahul M. (Ghaziabad)",
           before: "Freelancer struggling with inconsistent ad results and low client retainers",
           after: "Senior Media Buyer managing ₹15L monthly ad spend, earning ₹7.5 Lakh/year",
           body: "Learning CRO and proper GA4/CAPI tracking was the biggest turning point. I stopped guessing why campaigns failed and started fixing conversion drop-offs. Skillsha helped me transition to a high-paying full-time role.",

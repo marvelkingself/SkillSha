@@ -1329,6 +1329,7 @@ const CITIES_MULTIPLIERS: Record<string, { name: string; mult: number }> = {
   "pune": { name: "Pune", mult: 1.0 },
   "greater-noida": { name: "Greater Noida", mult: 0.98 },
   "chennai": { name: "Chennai", mult: 0.95 },
+  "ghaziabad": { name: "Ghaziabad", mult: 0.92 },
   "ahmedabad": { name: "Ahmedabad", mult: 0.9 },
   "kolkata": { name: "Kolkata", mult: 0.88 },
   "chandigarh": { name: "Chandigarh", mult: 0.88 },

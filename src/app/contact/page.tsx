@@ -30,8 +30,8 @@ interface CityNode {
 }
 
 const CITIES: CityNode[] = [
-  // North (Noida/Delhi central Hub)
-  { id: "ncr", name: "Delhi NCR (Noida, Delhi, Gurgaon)", x: 215, y: 155, isHub: true, status: "Skillsha Central Training & Placement Hub" },
+  // North (Noida/Delhi/Ghaziabad central Hub)
+  { id: "ncr", name: "Delhi NCR (Noida, Ghaziabad, Gurgaon)", x: 215, y: 155, isHub: true, status: "Skillsha Central Training & Placement Hub" },
   { id: "jaipur", name: "Jaipur", x: 175, y: 185, status: "Active Learning Circle" },
   { id: "lucknow", name: "Lucknow", x: 265, y: 175, status: "Active Learning Circle" },
   { id: "chandigarh", name: "Chandigarh", x: 205, y: 110, status: "Active Learning Circle" },
@@ -565,7 +565,7 @@ export default function ContactPage() {
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {[
-                  "Delhi, Noida, Gurgaon",
+                  "Delhi, Noida, Ghaziabad, Gurgaon",
                   "Mumbai, Pune, Nagpur",
                   "Bengaluru, Hyderabad, Chennai",
                   "Jaipur, Lucknow, Chandigarh",

@@ -1,6 +1,6 @@
 import { COURSES_DATA, COURSE_SLUG_MAP, getCourseIdBySlug, getCourseSlugById, getCourseAndCityFromSlug } from "@/data/courses";
 import { CITIES_LIST } from "@/data/cities";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import CourseDetailClient from "@/components/CourseDetailClient";
 import { getAnalyticsCityData } from "@/data/data-analytics-course";
 import type { Metadata } from "next";
@@ -430,8 +430,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CourseDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  // Ghaziabad city pages were retired; send old URLs to the Noida page.
-  if (slug.includes("ghaziabad")) permanentRedirect(`/course/${slug.replace("ghaziabad", "noida")}`);
   const { id, city } = getCourseAndCityFromSlug(slug);
   const data = id ? COURSES_DATA[id] : null;
   const cityInfo = city ? CITIES_LIST.find((c) => c.slug === city) : undefined;
