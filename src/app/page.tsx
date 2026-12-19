@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 
 // Homepage-only: renders <meta name="business-profile-verification" content="..."> in <head>.
 export const metadata: Metadata = {
-  other: { "business-profile-verification": "MwUfuk-WdpZG-FbEfYnVOhYeP7ExsUyGt_A3MlLqKUc" },
+  other: { "business-profile-verification": "gq6i3BfMpoeRuppD_Xjdd_tDgLX49IGruWFTgG6-ka4" },
 };
 
 export default function Home() {
